@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Door Hardware — Universal Exports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: hsl(0, 0%, 98%);
+            --bg-surface: hsl(0, 0%, 100%);
+            --text-primary: hsl(240, 6%, 10%);
+            --text-secondary: hsl(240, 4%, 40%);
+            --border-color: hsla(240, 6%, 10%, 0.08);
+            --primary: hsl(45, 65%, 52%);
+            --primary-hover: hsl(45, 65%, 45%);
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --shadow-sm: 0 1px 2px hsla(0, 0%, 0%, 0.04), 0 2px 8px hsla(0, 0%, 0%, 0.04);
+            --shadow-md: 0 4px 12px hsla(0, 0%, 0%, 0.06), 0 12px 32px hsla(0, 0%, 0%, 0.08);
+            --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            --duration-fast: 120ms;
+            --duration-base: 200ms;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .serif { font-family: var(--font-serif); letter-spacing: -0.01em; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: hsla(0, 0%, 100%, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000; padding: 0 5%; height: 90px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-secondary); transition: color var(--duration-fast) var(--ease-standard); }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a.active { color: var(--text-primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
+
+        .hamburger { display: none; background: transparent; border: none; color: var(--text-primary); cursor: pointer; padding: 8px; }
+        .mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--bg-surface); z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transform: translateY(-20px);
+            transition: all var(--duration-base) var(--ease-standard);
+        }
+        .mobile-menu.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .close-menu { position: absolute; top: 24px; right: 24px; background: transparent; border: none; cursor: pointer; padding: 8px; }
+        .mobile-nav-links { display: flex; flex-direction: column; gap: 24px; text-align: center; }
+        .mobile-nav-links a { font-size: 24px; font-weight: 500; }
+
+        .page-hero { margin-top: 90px; padding: 64px 5% 32px; background: #fff; border-bottom: 1px solid var(--border-color); }
+        .page-hero-inner { max-width: 1400px; margin: 0 auto; }
+        .breadcrumb { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; letter-spacing: 0.04em; }
+        .breadcrumb a:hover { color: var(--text-primary); }
+        .page-hero h1 { font-size: 48px; margin-bottom: 12px; }
+        .page-hero p { color: var(--text-secondary); font-size: 17px; max-width: 640px; }
+
+        .products-section { padding: 64px 5% 100px; }
+        .products-inner { max-width: 1400px; margin: 0 auto; }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+        .product-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard);
+        }
+        .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+        .product-image-wrapper {
+            position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden;
+            background: var(--bg-base); border: 1px solid var(--border-color);
+        }
+        .product-main-image { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
+        .product-info { margin-top: 20px; text-align: center; }
+        .product-name { font-size: 24px; font-weight: 500; margin-bottom: 6px; }
+        .product-code { color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+
+        .filter-title { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 12px; display: block; }
+        .finish-options { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .finish-btn {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            padding: 8px 16px;
+            font-family: var(--font-sans);
+            font-size: 12px; font-weight: 600;
+            cursor: pointer; border-radius: 6px;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        .finish-btn:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+        .finish-btn.active { border-color: var(--primary); color: var(--text-primary); }
+        .finish-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .view-details-btn {
+            display: inline-block; margin-top: 22px; padding: 12px 28px;
+            border: 1px solid var(--border-color); border-radius: 8px;
+            font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+            transition: all 0.2s ease;
+        }
+        .view-details-btn:hover { border-color: var(--text-primary); transform: translateY(-2px); }
+
+        .back-link {
+            display: inline-block; margin-top: 18px;
+            font-size: 13px; font-weight: 600; color: var(--text-secondary);
+            letter-spacing: 0.04em; transition: color var(--duration-fast) var(--ease-standard);
+        }
+        .back-link:hover { color: var(--text-primary); }
+
+        .category-placeholder {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+            background: linear-gradient(145deg, hsl(0, 0%, 97%), hsl(45, 25%, 94%));
+            color: var(--text-secondary); padding: 24px; text-align: center;
+        }
+        .category-placeholder-badge {
+            font-family: var(--font-serif); font-size: 28px; font-weight: 500;
+            color: var(--text-primary); letter-spacing: 0.02em;
+        }
+        .category-placeholder-label {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state {
+            background: var(--bg-surface); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 64px 32px; text-align: center;
+            box-shadow: var(--shadow-sm); max-width: 640px; margin: 0 auto;
+        }
+        .empty-state h2 { font-size: 28px; margin-bottom: 12px; }
+        .empty-state p { color: var(--text-secondary); font-size: 15px; margin-bottom: 8px; }
+
+        .footer { background: var(--text-primary); color: var(--bg-base); padding: 64px 5% 40px; }
+        .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--text-secondary); }
+
+        .fab-scroll {
+            position: fixed; bottom: 32px; right: 32px; width: 52px; height: 52px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg-surface); border: 1px solid var(--border-color);
+            cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(16px);
+            transition: all var(--duration-base) var(--ease-standard); z-index: 999;
+        }
+        .fab-scroll.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.is-visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .page-hero h1 { font-size: 38px; }
+        }
+        @media (max-width: 640px) {
+            .navbar { height: 72px; }
+            .page-hero { margin-top: 72px; padding: 48px 5% 24px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .page-hero h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">UNIVERSAL EXPORTS</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="door-hardware.html" class="active">Door Hardware</a>
+            <a href="#">Cabinet Hardware</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="#">Support</a>
+        </nav>
+        <div>
+            <button class="hamburger" aria-label="Toggle Menu">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu">
+        <button class="close-menu" aria-label="Close Menu">
+            <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <nav class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="door-hardware.html">Door Hardware</a>
+            <a href="#">Cabinet Hardware</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="#">Support</a>
+        </nav>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb" id="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Door Hardware</div>
+            <h1 id="heroTitle">Door Hardware</h1>
+            <p id="heroSubtitle">Explore our 7 architectural door hardware collections.</p>
+            <div id="heroBackWrap" style="display: none;">
+                <a class="back-link" href="door-hardware.html">← All Door Hardware Categories</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="products-section">
+        <div class="products-inner">
+            <div class="products-grid" id="productsGrid"></div>
+            <div id="emptyStateContainer"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>Universal Exports — Door Hardware</div>
+            <div><a href="index.html">← Back to Home</a></div>
+        </div>
+    </footer>
+
+    <div class="fab-scroll" id="scrollToTop" aria-label="Scroll to top">↑</div>
+
+    <script src="products-data.js"></script>
+    <script src="search.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const products = window.DOOR_PRODUCTS || [];
+            const subcategories = window.DOOR_SUBCATEGORIES || [];
+            const grid = document.getElementById('productsGrid');
+            const emptyStateContainer = document.getElementById('emptyStateContainer');
+            const breadcrumb = document.getElementById('breadcrumb');
+            const heroTitle = document.getElementById('heroTitle');
+            const subtitle = document.getElementById('heroSubtitle');
+            const heroBackWrap = document.getElementById('heroBackWrap');
+
+            const params = new URLSearchParams(window.location.search);
+            const searchQuery = (params.get('q') || '').trim();
+            const categoryId = params.get('category');
+            const activeCategory = subcategories.find(c => c.id === categoryId) || null;
+
+            function createCard(titleText, subtitleText, buttonText, href, imageSrc, imageAlt, fallbackTitle) {
+                const article = document.createElement('article');
+                article.className = 'product-card';
+
+                const imgWrapper = document.createElement('div');
+                imgWrapper.className = 'product-image-wrapper';
+
+                const imgLink = document.createElement('a');
+                imgLink.href = href;
+
+                if (imageSrc) {
+                    const img = document.createElement('img');
+                    img.className = 'product-main-image';
+                    img.src = imageSrc;
+                    img.alt = imageAlt;
+                    img.loading = 'lazy';
+                    imgLink.appendChild(img);
+                } else {
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'category-placeholder';
+
+                    const badge = document.createElement('div');
+                    badge.className = 'category-placeholder-badge';
+                    badge.textContent = fallbackTitle;
+
+                    const label = document.createElement('div');
+                    label.className = 'category-placeholder-label';
+                    label.textContent = 'Door Hardware Collection';
+
+                    placeholder.appendChild(badge);
+                    placeholder.appendChild(label);
+                    imgLink.appendChild(placeholder);
+                }
+
+                imgWrapper.appendChild(imgLink);
+
+                const info = document.createElement('div');
+                info.className = 'product-info';
+
+                const title = document.createElement('h3');
+                title.className = 'product-name';
+                title.textContent = titleText;
+
+                const code = document.createElement('p');
+                code.className = 'product-code';
+                code.textContent = subtitleText;
+
+                const detailsBtn = document.createElement('a');
+                detailsBtn.className = 'view-details-btn';
+                detailsBtn.href = href;
+                detailsBtn.textContent = buttonText;
+
+                info.appendChild(title);
+                info.appendChild(code);
+                info.appendChild(detailsBtn);
+
+                article.appendChild(imgWrapper);
+                article.appendChild(info);
+                return article;
+            }
+
+            if (searchQuery) {
+                const matches = (window.searchDoorProducts ? window.searchDoorProducts(searchQuery) : [])
+                    .map(item => item.product);
+                document.title = 'Search: ' + searchQuery + ' — Door Hardware — Universal Exports';
+                heroTitle.textContent = 'Search Results';
+                heroBackWrap.style.display = 'block';
+
+                breadcrumb.textContent = '';
+                const homeLink = document.createElement('a');
+                homeLink.href = 'index.html';
+                homeLink.textContent = 'Home';
+                const doorLink = document.createElement('a');
+                doorLink.href = 'door-hardware.html';
+                doorLink.textContent = 'Door Hardware';
+                const currentSpan = document.createElement('span');
+                currentSpan.textContent = 'Search';
+                breadcrumb.appendChild(homeLink);
+                breadcrumb.appendChild(document.createTextNode(' \u00A0/\u00A0 '));
+                breadcrumb.appendChild(doorLink);
+                breadcrumb.appendChild(document.createTextNode(' \u00A0/\u00A0 '));
+                breadcrumb.appendChild(currentSpan);
+
+                if (matches.length > 0) {
+                    subtitle.textContent = matches.length + ' matching ' + (matches.length === 1 ? 'product' : 'products') + ' found for "' + searchQuery + '".';
+                    matches.forEach((product) => {
+                        const defaultFinish = product.defaultFinish || product.finishes[0];
+                        const detailUrl = 'product.html?id=' + encodeURIComponent(product.id);
+                        const card = createCard(
+                            product.name,
+                            product.code,
+                            'View Details →',
+                            detailUrl,
+                            window.getProductImage(product, defaultFinish),
+                            product.name + ' — ' + defaultFinish,
+                            product.name
+                        );
+                        card.dataset.product = product.id;
+                        grid.appendChild(card);
+                    });
+                } else {
+                    subtitle.textContent = 'No products matched "' + searchQuery + '".';
+                    grid.style.display = 'none';
+                    const emptyBox = document.createElement('div');
+                    emptyBox.className = 'empty-state';
+                    const heading = document.createElement('h2');
+                    heading.textContent = 'No Matching Products';
+                    const msg = document.createElement('p');
+                    msg.textContent = 'Try searching another product code such as MH-1002, MH-1028, or MH-1034.';
+                    const backBtn = document.createElement('a');
+                    backBtn.className = 'view-details-btn';
+                    backBtn.href = 'door-hardware.html';
+                    backBtn.textContent = '← Back to Door Hardware';
+                    emptyBox.appendChild(heading);
+                    emptyBox.appendChild(msg);
+                    emptyBox.appendChild(backBtn);
+                    emptyStateContainer.appendChild(emptyBox);
+                }
+            } else if (activeCategory) {
+                const categoryProducts = products.filter(p => p.category === activeCategory.id);
+                document.title = activeCategory.name + ' — Door Hardware — Universal Exports';
+                heroTitle.textContent = activeCategory.name;
+                heroBackWrap.style.display = 'block';
+
+                breadcrumb.textContent = '';
+                const homeLink = document.createElement('a');
+                homeLink.href = 'index.html';
+                homeLink.textContent = 'Home';
+                const doorLink = document.createElement('a');
+                doorLink.href = 'door-hardware.html';
+                doorLink.textContent = 'Door Hardware';
+                const currentSpan = document.createElement('span');
+                currentSpan.textContent = activeCategory.name;
+                breadcrumb.appendChild(homeLink);
+                breadcrumb.appendChild(document.createTextNode(' \u00A0/\u00A0 '));
+                breadcrumb.appendChild(doorLink);
+                breadcrumb.appendChild(document.createTextNode(' \u00A0/\u00A0 '));
+                breadcrumb.appendChild(currentSpan);
+
+                if (categoryProducts.length > 0) {
+                    subtitle.textContent = categoryProducts.length + ' products, each available across curated architectural finishes. Select any product to view all finishes.';
+                    categoryProducts.forEach((product) => {
+                        const defaultFinish = product.defaultFinish || product.finishes[0];
+                        const detailUrl = 'product.html?id=' + encodeURIComponent(product.id);
+                        const card = createCard(
+                            product.name,
+                            product.code,
+                            'View Details →',
+                            detailUrl,
+                            window.getProductImage(product, defaultFinish),
+                            product.name + ' — ' + defaultFinish,
+                            product.name
+                        );
+                        card.dataset.product = product.id;
+                        grid.appendChild(card);
+                    });
+                } else {
+                    subtitle.textContent = activeCategory.description;
+                    grid.style.display = 'none';
+                    const emptyBox = document.createElement('div');
+                    emptyBox.className = 'empty-state';
+
+                    const heading = document.createElement('h2');
+                    heading.textContent = activeCategory.name;
+                    const msg = document.createElement('p');
+                    msg.textContent = 'Products for this collection are coming soon.';
+                    const backBtn = document.createElement('a');
+                    backBtn.className = 'view-details-btn';
+                    backBtn.href = 'door-hardware.html';
+                    backBtn.textContent = '← Back to Door Hardware';
+
+                    emptyBox.appendChild(heading);
+                    emptyBox.appendChild(msg);
+                    emptyBox.appendChild(backBtn);
+                    emptyStateContainer.appendChild(emptyBox);
+                }
+            } else {
+                document.title = 'Door Hardware — Universal Exports';
+                heroTitle.textContent = 'Door Hardware';
+                subtitle.textContent = 'Explore our ' + subcategories.length + ' architectural door hardware collections.';
+
+                subcategories.forEach((cat) => {
+                    const count = products.filter(p => p.category === cat.id).length;
+                    const countLabel = count > 0
+                        ? count + (count === 1 ? ' Product' : ' Products')
+                        : 'Coming Soon';
+                    const btnLabel = count > 0 ? 'View Products →' : 'Explore Collection →';
+                    const catUrl = 'door-hardware.html?category=' + encodeURIComponent(cat.id);
+
+                    const card = createCard(
+                        cat.name,
+                        countLabel,
+                        btnLabel,
+                        catUrl,
+                        cat.image,
+                        cat.name,
+                        cat.name
+                    );
+                    card.dataset.category = cat.id;
+                    grid.appendChild(card);
+                });
+            }
+
+            // Scroll animations
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach((card, index) => {
+                card.classList.add('fade-in');
+                card.style.transitionDelay = ((index % 3) * 0.12) + 's';
+            });
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            cards.forEach(card => observer.observe(card));
+
+            // Scroll-to-top
+            const scrollTopBtn = document.getElementById('scrollToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) scrollTopBtn.classList.add('is-visible');
+                else scrollTopBtn.classList.remove('is-visible');
+            });
+            scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // Mobile menu
+            const hamburger = document.querySelector('.hamburger');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            if (hamburger && closeMenu && mobileMenu) {
+                hamburger.addEventListener('click', () => mobileMenu.classList.add('is-open'));
+                closeMenu.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Solutions — UNIVERSAL EXPORTS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: hsl(0, 0%, 98%);
+            --bg-surface: hsl(0, 0%, 100%);
+            --text-primary: hsl(240, 6%, 10%);
+            --text-secondary: hsl(240, 4%, 40%);
+            --border-color: hsla(240, 6%, 10%, 0.08);
+            --primary: hsl(45, 65%, 52%);
+            --primary-hover: hsl(45, 65%, 45%);
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --shadow-sm: 0 1px 2px hsla(0, 0%, 0%, 0.04), 0 2px 8px hsla(0, 0%, 0%, 0.04);
+            --shadow-md: 0 4px 12px hsla(0, 0%, 0%, 0.06), 0 12px 32px hsla(0, 0%, 0%, 0.08);
+            --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            --duration-fast: 120ms;
+            --duration-base: 200ms;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 108px; }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, .serif { font-family: var(--font-serif); letter-spacing: -0.01em; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navigation */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: hsla(0, 0%, 100%, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000; padding: 0 5%; height: 90px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-secondary); transition: color var(--duration-fast) var(--ease-standard); }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a.active { color: var(--text-primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
+
+        .hamburger { display: none; background: transparent; border: none; color: var(--text-primary); cursor: pointer; padding: 8px; }
+        .mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--bg-surface); z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transform: translateY(-20px);
+            transition: all var(--duration-base) var(--ease-standard);
+        }
+        .mobile-menu.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .close-menu { position: absolute; top: 24px; right: 24px; background: transparent; border: none; cursor: pointer; padding: 8px; }
+        .mobile-nav-links { display: flex; flex-direction: column; gap: 24px; text-align: center; }
+        .mobile-nav-links a { font-size: 24px; font-weight: 500; }
+
+        /* Hero */
+        .page-hero {
+            margin-top: 90px;
+            padding: 72px 5% 56px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .page-hero-inner { max-width: 1280px; margin: 0 auto; }
+        .breadcrumb { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; letter-spacing: 0.04em; }
+        .breadcrumb a:hover { color: var(--text-primary); }
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 3px;
+            color: var(--primary-hover); margin-bottom: 14px;
+        }
+        .page-hero h1 { font-size: 54px; margin-bottom: 20px; max-width: 780px; }
+        .page-hero p { color: var(--text-secondary); font-size: 18px; max-width: 760px; line-height: 1.7; }
+
+        .solution-pills {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px;
+        }
+        .solution-pill {
+            padding: 10px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            font-size: 13px; font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-base);
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+        .solution-pill:hover {
+            border-color: var(--primary);
+            color: var(--text-primary);
+            background: var(--bg-surface);
+            transform: translateY(-1px);
+        }
+
+        /* Alternating Solutions Showcase */
+        .solutions-wrapper { padding: 72px 5% 96px; }
+        .solutions-container { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+
+        .solution-split {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            align-items: stretch;
+            transition: box-shadow var(--duration-base) var(--ease-standard);
+        }
+        .solution-split:hover { box-shadow: var(--shadow-md); }
+        .solution-split.is-reversed .solution-media { order: 2; }
+        .solution-split.is-reversed .solution-body { order: 1; }
+
+        .solution-media {
+            background: var(--bg-base);
+            border-right: 1px solid var(--border-color);
+            padding: 40px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative;
+            min-height: 380px;
+        }
+        .solution-split.is-reversed .solution-media {
+            border-right: none;
+            border-left: 1px solid var(--border-color);
+        }
+        .solution-media img {
+            width: 100%; max-width: 380px; aspect-ratio: 1; object-fit: cover;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.35s var(--ease-standard);
+        }
+        .solution-split:hover .solution-media img { transform: scale(1.03); }
+        .media-caption {
+            margin-top: 14px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .solution-body {
+            padding: 48px 52px;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .solution-index {
+            font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+            color: var(--primary-hover); margin-bottom: 10px;
+        }
+        .solution-body h2 { font-size: 34px; margin-bottom: 16px; }
+        .solution-body > p { color: var(--text-secondary); font-size: 15.5px; margin-bottom: 24px; line-height: 1.75; }
+
+        .feature-list {
+            list-style: none; display: grid; gap: 10px; margin-bottom: 28px;
+        }
+        .feature-list li {
+            position: relative; padding-left: 20px; font-size: 14px; color: var(--text-primary);
+        }
+        .feature-list li::before {
+            content: ''; position: absolute; left: 0; top: 9px;
+            width: 8px; height: 8px; border-radius: 50%; background: var(--primary);
+        }
+
+        .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+        .btn-primary {
+            background: var(--text-primary); color: #fff;
+            padding: 13px 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+            border: 1px solid var(--text-primary); border-radius: 8px;
+            display: inline-block; transition: all var(--duration-fast) var(--ease-standard);
+        }
+        .btn-primary:hover { background: var(--text-secondary); border-color: var(--text-secondary); transform: translateY(-2px); }
+        .btn-outline {
+            background: transparent; color: var(--text-primary);
+            padding: 13px 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+            border: 1px solid var(--border-color); border-radius: 8px;
+            display: inline-block; transition: all var(--duration-fast) var(--ease-standard);
+        }
+        .btn-outline:hover { border-color: var(--text-primary); transform: translateY(-2px); }
+
+        /* Finishes & Colors Full Card */
+        .solution-full {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 52px;
+            box-shadow: var(--shadow-sm);
+        }
+        .solution-full-header {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            gap: 24px; flex-wrap: wrap; margin-bottom: 36px;
+        }
+        .solution-full-header h2 { font-size: 36px; margin-bottom: 12px; }
+        .solution-full-header p { color: var(--text-secondary); max-width: 640px; font-size: 15.5px; }
+
+        .finishes-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 16px;
+        }
+        .finish-tile {
+            background: var(--bg-base);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px 16px;
+            display: flex; align-items: center; gap: 14px;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-sans);
+            transition: all var(--duration-base) var(--ease-standard);
+        }
+        .finish-tile:hover, .finish-tile.active {
+            background: var(--bg-surface);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-sm);
+        }
+        .finish-orb {
+            width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+            border: 1px solid hsla(240, 6%, 10%, 0.14);
+            box-shadow: inset 0 2px 6px hsla(0, 0%, 100%, 0.45), 0 2px 6px hsla(0, 0%, 0%, 0.1);
+        }
+        .finish-meta strong { display: block; font-size: 13px; letter-spacing: 0.04em; color: var(--text-primary); }
+        .finish-meta span { display: block; font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+        .finish-preview-bar {
+            margin-top: 28px;
+            padding: 20px 24px;
+            border-radius: 14px;
+            background: var(--bg-base);
+            border: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+        }
+        .finish-preview-left { display: flex; align-items: center; gap: 16px; }
+        .finish-preview-thumb {
+            width: 72px; height: 72px; border-radius: 10px; object-fit: cover;
+            background: #fff; border: 1px solid var(--border-color);
+        }
+        .finish-preview-text strong { font-size: 16px; display: block; }
+        .finish-preview-text span { font-size: 13.5px; color: var(--text-secondary); }
+
+        /* Packaging Visual Grid */
+        .packaging-visual {
+            width: 100%; max-width: 420px;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+        }
+        .pack-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 18px;
+            box-shadow: var(--shadow-sm);
+        }
+        .pack-tag {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--primary-hover); margin-bottom: 6px; display: block;
+        }
+        .pack-box h4 { font-size: 17px; margin-bottom: 6px; }
+        .pack-box p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+
+        /* Sectors Band */
+        .sectors-band {
+            background: var(--text-primary);
+            color: #fff;
+            padding: 88px 5%;
+        }
+        .sectors-inner { max-width: 1280px; margin: 0 auto; }
+        .sectors-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+        .sectors-head span {
+            font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 3px;
+            color: var(--primary); display: block; margin-bottom: 12px;
+        }
+        .sectors-head h2 { font-size: 40px; color: #fff; margin-bottom: 14px; }
+        .sectors-head p { color: hsla(0, 0%, 100%, 0.72); font-size: 15.5px; }
+
+        .sectors-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+        }
+        .sector-card {
+            border: 1px solid hsla(0, 0%, 100%, 0.12);
+            background: hsla(0, 0%, 100%, 0.03);
+            border-radius: 16px;
+            padding: 28px 24px;
+            transition: transform var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+        }
+        .sector-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+        .sector-card h3 { font-size: 21px; color: #fff; margin-bottom: 10px; }
+        .sector-card p { font-size: 14px; color: hsla(0, 0%, 100%, 0.72); line-height: 1.65; }
+
+        /* Bottom CTA */
+        .bottom-cta {
+            padding: 84px 5%;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .bottom-cta-inner { max-width: 720px; margin: 0 auto; }
+        .bottom-cta h2 { font-size: 40px; margin-bottom: 14px; }
+        .bottom-cta p { color: var(--text-secondary); font-size: 16px; margin-bottom: 28px; }
+
+        .footer { background: var(--text-primary); color: var(--bg-base); padding: 48px 5% 36px; border-top: 1px solid hsla(0,0%,100%,0.08); }
+        .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: hsla(0,0%,100%,0.65); }
+        .footer-inner a:hover { color: #fff; }
+
+        .fab-scroll {
+            position: fixed; bottom: 32px; right: 32px; width: 52px; height: 52px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg-surface); border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(16px);
+            transition: all var(--duration-base) var(--ease-standard); z-index: 999;
+        }
+        .fab-scroll.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+        .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.is-visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .page-hero h1 { font-size: 40px; }
+            .solution-split { grid-template-columns: 1fr; }
+            .solution-split.is-reversed .solution-media,
+            .solution-split.is-reversed .solution-body { order: initial; }
+            .solution-media { border-right: none; border-bottom: 1px solid var(--border-color); min-height: 280px; }
+            .solution-split.is-reversed .solution-media { border-left: none; border-bottom: 1px solid var(--border-color); }
+            .solution-body { padding: 36px 28px; }
+            .solution-full { padding: 36px 28px; }
+            .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .navbar { height: 72px; }
+            .page-hero { margin-top: 72px; padding: 48px 5% 36px; }
+            .page-hero h1 { font-size: 32px; }
+            .solution-body h2, .solution-full-header h2, .sectors-head h2, .bottom-cta h2 { font-size: 28px; }
+            .packaging-visual, .sectors-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">UNIVERSAL EXPORTS</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="door-hardware.html">Door Hardware</a>
+            <a href="#">Cabinet Hardware</a>
+            <a href="solutions.html" class="active">Solutions</a>
+            <a href="#">Support</a>
+        </nav>
+        <div>
+            <button class="hamburger" aria-label="Toggle Menu">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu">
+        <button class="close-menu" aria-label="Close Menu">
+            <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <nav class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="door-hardware.html">Door Hardware</a>
+            <a href="#">Cabinet Hardware</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="#">Support</a>
+        </nav>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Our Solutions</div>
+            <span class="hero-eyebrow">Universal Exports · Architectural Capabilities</span>
+            <h1>Our Solutions</h1>
+            <p>
+                At Universal Exports, precision metallurgy, bespoke design engineering, and export-ready finishing come together to solve complex architectural hardware requirements. From custom OEM tooling to coordinated designer suites and private-label packaging, we deliver hardware tailored to your brand and project vision.
+            </p>
+            <div class="solution-pills">
+                <a class="solution-pill" href="#custom-hardware">Custom Hardware Solutions</a>
+                <a class="solution-pill" href="#designer-door-hardware">Designer Door Hardware</a>
+                <a class="solution-pill" href="#designer-cabinet-hardware">Designer Cabinet Hardware</a>
+                <a class="solution-pill" href="#finishes-colors">Finishes and Colors</a>
+                <a class="solution-pill" href="#custom-packaging">Custom Packaging</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="solutions-wrapper">
+        <div class="solutions-container">
+
+            <!-- 01: Custom Hardware Solutions -->
+            <section class="solution-split fade-in" id="custom-hardware">
+                <div class="solution-media">
+                    <img src="Products/MH-1005/ABZ.jpg" alt="Custom Hardware Solutions — Universal Exports">
+                    <span class="media-caption">Bespoke Knurling &amp; Custom Tooling · MH-1005</span>
+                </div>
+                <div class="solution-body">
+                    <span class="solution-index">01 · Bespoke Engineering</span>
+                    <h2>Custom Hardware Solutions</h2>
+                    <p>
+                        When standard catalog pieces are not enough, our engineering and foundry teams turn architectural sketches, 3D CAD models, or physical samples into production-ready solid brass, zinc, aluminium, and iron hardware.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Custom lever profiles, rose diameters, backplate dimensions, and centre-to-centre sizing</li>
+                        <li>Dedicated OEM &amp; ODM manufacturing for international hardware brands</li>
+                        <li>Custom brand stamping, laser-etched monograms, and heritage restoration matching</li>
+                        <li>Strict dimensional tolerances and multi-stage export quality inspection</li>
+                    </ul>
+                    <div class="cta-row">
+                        <a class="btn-primary" href="https://wa.me/1234567890?text=Enquiry%3A%20Custom%20Hardware%20Solutions%20-%20Universal%20Exports" target="_blank">Request Custom Quote →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02: Designer Door Hardware Solutions -->
+            <section class="solution-split is-reversed fade-in" id="designer-door-hardware">
+                <div class="solution-media">
+                    <img src="Products/MH-1028/PB-BLK.jpg" alt="Designer Door Hardware Solutions — Universal Exports">
+                    <span class="media-caption">Two-Tone Designer Suite · MH-1028</span>
+                </div>
+                <div class="solution-body">
+                    <span class="solution-index">02 · Entryway &amp; Interior Doors</span>
+                    <h2>Designer Door Hardware Solutions</h2>
+                    <p>
+                        Crafted for luxury residences, boutique hospitality, and signature commercial spaces, our door hardware combines ergonomic balance with sculptural detailing across seven specialized categories.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Lever on Rose, Lever on Backplate, Pull Handles, and Sliding Door systems</li>
+                        <li>Mortice Knobs, Center Door Knobs, and complete coordinated Door Packs</li>
+                        <li>Textured knurled, fluted, hammered, and two-tone black/white grip options</li>
+                        <li>Heavy-duty sprung rose assemblies engineered for smooth daily operation</li>
+                    </ul>
+                    <div class="cta-row">
+                        <a class="btn-primary" href="door-hardware.html">Explore Door Hardware →</a>
+                        <a class="btn-outline" href="door-hardware.html?category=lever-on-rose">View Lever on Rose</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 03: Designer Cabinet Hardware Solutions -->
+            <section class="solution-split fade-in" id="designer-cabinet-hardware">
+                <div class="solution-media">
+                    <img src="Products/MH-1004/GM.jpg" alt="Designer Cabinet Hardware Solutions — Universal Exports">
+                    <span class="media-caption">Precision Fluted Detail · Gun Metal</span>
+                </div>
+                <div class="solution-body">
+                    <span class="solution-index">03 · Kitchens, Wardrobes &amp; Joinery</span>
+                    <h2>Designer Cabinet Hardware Solutions</h2>
+                    <p>
+                        Create seamless visual continuity from entryway doors to custom millwork. Our designer cabinet hardware solutions pair precision-machined bar pulls, T-bars, flush pulls, and knobs with matching door hardware finishes.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Suite-matched textures including linear fluting, diamond knurling, and smooth silhouettes</li>
+                        <li>Multiple centre-to-centre pull lengths for drawers, tall wardrobes, and appliance panels</li>
+                        <li>Color-consistent plating across solid brass and zinc alloys for whole-home harmony</li>
+                        <li>Supplied with precision M4 mounting hardware for effortless installation</li>
+                    </ul>
+                    <div class="cta-row">
+                        <a class="btn-primary" href="https://wa.me/1234567890?text=Enquiry%3A%20Designer%20Cabinet%20Hardware%20Solutions%20-%20Universal%20Exports" target="_blank">Enquire Cabinet Solutions →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 04: Finishes and Colors -->
+            <section class="solution-full fade-in" id="finishes-colors">
+                <div class="solution-full-header">
+                    <div>
+                        <span class="solution-index">04 · Surface Mastery &amp; PVD</span>
+                        <h2>Finishes and Colors</h2>
+                        <p>
+                            Every architectural space demands the right surface tone. Select any finish below to preview our curated electroplated, hand-relieved antique, and high-durability PVD finishes.
+                        </p>
+                    </div>
+                    <a class="btn-outline" href="door-hardware.html?category=lever-on-rose">See Finishes on Products →</a>
+                </div>
+
+                <div class="finishes-showcase" id="finishesShowcase"></div>
+
+                <div class="finish-preview-bar" id="finishPreviewBar">
+                    <div class="finish-preview-left">
+                        <img class="finish-preview-thumb" id="finishPreviewImg" src="Products/MH-1002/SB.jpg" alt="Finish preview">
+                        <div class="finish-preview-text">
+                            <strong id="finishPreviewTitle">SB — Satin Brass</strong>
+                            <span id="finishPreviewDesc">Warm brushed golden tone with subtle satin sheen for contemporary and classic interiors.</span>
+                        </div>
+                    </div>
+                    <a class="btn-primary" id="finishSampleBtn" href="product.html?id=MH-1002">View Live Product →</a>
+                </div>
+            </section>
+
+            <!-- 05: Custom Packaging -->
+            <section class="solution-split is-reversed fade-in" id="custom-packaging">
+                <div class="solution-media">
+                    <div class="packaging-visual">
+                        <div class="pack-box">
+                            <span class="pack-tag">OEM / Branded</span>
+                            <h4>Private-Label Boxes</h4>
+                            <p>Custom rigid or corrugated cartons printed with your brand identity and finish codes.</p>
+                        </div>
+                        <div class="pack-box">
+                            <span class="pack-tag">Protection</span>
+                            <h4>Die-Cut Foam Inlays</h4>
+                            <p>Precision EPE/EVA inserts preventing transit scratches on polished &amp; PVD finishes.</p>
+                        </div>
+                        <div class="pack-box">
+                            <span class="pack-tag">Logistics</span>
+                            <h4>Barcodes &amp; SKU Labels</h4>
+                            <p>EAN/UPC barcodes, batch codes, and multi-language fitting instructions included.</p>
+                        </div>
+                        <div class="pack-box">
+                            <span class="pack-tag">Export Ready</span>
+                            <h4>Master Cartons</h4>
+                            <p>Palletized sea and air-freight cartons optimized for global distributor warehousing.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="solution-body">
+                    <span class="solution-index">05 · Retail &amp; Export Logistics</span>
+                    <h2>Custom Packaging</h2>
+                    <p>
+                        From shelf-ready retail presentation to large-scale commercial project sorting, Universal Exports delivers tailored packaging engineered to protect fine architectural finishes across international transit.
+                    </p>
+                    <ul class="feature-list">
+                        <li>White-label or full custom brand artwork with matte lamination &amp; foil accents</li>
+                        <li>Individual poly-bagging, custom foam cavities, and complete spindle/screw kits</li>
+                        <li>Door-by-door schedule labeling for hospitality and commercial site deliveries</li>
+                        <li>Compliant export documentation and moisture-sealed master carton packing</li>
+                    </ul>
+                    <div class="cta-row">
+                        <a class="btn-primary" href="https://wa.me/1234567890?text=Enquiry%3A%20Custom%20Packaging%20Solutions%20-%20Universal%20Exports" target="_blank">Discuss Packaging Specs →</a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <section class="sectors-band">
+        <div class="sectors-inner">
+            <div class="sectors-head">
+                <span>Solutions By Sector</span>
+                <h2>Built for Global Projects</h2>
+                <p>Universal Exports supplies architectural hardware tailored to residential developments, hospitality groups, and international trade partners.</p>
+            </div>
+            <div class="sectors-grid">
+                <div class="sector-card fade-in">
+                    <h3>Luxury Residential</h3>
+                    <p>Coordinated door and cabinet suites in timeless brass, bronze, and matte finishes for custom homes and villas.</p>
+                </div>
+                <div class="sector-card fade-in">
+                    <h3>Hospitality &amp; Resorts</h3>
+                    <p>Durable PVD and solid brass hardware engineered for high-traffic guest rooms, suites, and signature lobbies.</p>
+                </div>
+                <div class="sector-card fade-in">
+                    <h3>Commercial Spaces</h3>
+                    <p>Heavy-duty sprung mechanisms and ergonomic levers built for offices, retail flagships, and public interiors.</p>
+                </div>
+                <div class="sector-card fade-in">
+                    <h3>Global OEM Exports</h3>
+                    <p>End-to-end private-label manufacturing, custom tooling, finish consistency, and export-ready packaging.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bottom-cta">
+        <div class="bottom-cta-inner">
+            <h2>Have a Specific Project or OEM Requirement?</h2>
+            <p>Share your drawings, finish schedule, or packaging brief with the Universal Exports team for a tailored proposal.</p>
+            <div class="cta-row" style="justify-content: center;">
+                <a class="btn-primary" href="https://wa.me/1234567890?text=Hello%20Universal%20Exports%2C%20I%20would%20like%20to%20discuss%20a%20hardware%20solution." target="_blank">Contact Universal Exports →</a>
+                <a class="btn-outline" href="door-hardware.html">Browse Door Hardware</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>UNIVERSAL EXPORTS — Architectural Hardware Solutions</div>
+            <div><a href="index.html">← Back to Home</a></div>
+        </div>
+    </footer>
+
+    <div class="fab-scroll" id="scrollToTop" aria-label="Scroll to top">↑</div>
+
+    <script src="products-data.js"></script>
+    <script src="search.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const FINISH_CATALOG = [
+                {
+                    code: 'SB', name: 'Satin Brass',
+                    swatch: 'linear-gradient(135deg, #e7c978 0%, #b89138 100%)',
+                    img: 'Products/MH-1002/SB.jpg', productUrl: 'product.html?id=MH-1002',
+                    desc: 'Warm brushed golden tone with subtle satin sheen for contemporary and classic interiors.'
+                },
+                {
+                    code: 'PB', name: 'Polished Brass',
+                    swatch: 'linear-gradient(135deg, #fbe08a 0%, #d4a338 100%)',
+                    img: 'Products/MH-1026/PB.jpg', productUrl: 'product.html?id=MH-1026',
+                    desc: 'Mirror-bright lacquered brass finish delivering timeless architectural brilliance.'
+                },
+                {
+                    code: 'SC', name: 'Satin Chrome',
+                    swatch: 'linear-gradient(135deg, #e5e8ec 0%, #aeb5be 100%)',
+                    img: 'Products/MH-1022/SC.jpg', productUrl: 'product.html?id=MH-1022',
+                    desc: 'Clean brushed silver-grey tone suited to modern commercial and residential doors.'
+                },
+                {
+                    code: 'PC', name: 'Polished Chrome',
+                    swatch: 'linear-gradient(135deg, #ffffff 0%, #bfc6ce 100%)',
+                    img: 'Products/MH-1022/PC.jpg', productUrl: 'product.html?id=MH-1022',
+                    desc: 'Crisp mirror chrome reflection with enduring tarnish resistance.'
+                },
+                {
+                    code: 'PN', name: 'Polished Nickel',
+                    swatch: 'linear-gradient(135deg, #f1ede4 0%, #c1b8a8 100%)',
+                    img: 'Products/MH-1022/PN.jpg', productUrl: 'product.html?id=MH-1022',
+                    desc: 'Warm silver lustre with subtle champagne undertones.'
+                },
+                {
+                    code: 'BN', name: 'Brushed Nickel',
+                    swatch: 'linear-gradient(135deg, #dcd7cd 0%, #a59e92 100%)',
+                    img: 'Products/MH-1002/BN.jpg', productUrl: 'product.html?id=MH-1002',
+                    desc: 'Soft directional grain with warm neutral sheen that resists fingerprints.'
+                },
+                {
+                    code: 'AB', name: 'Antique Brass',
+                    swatch: 'linear-gradient(135deg, #b89852 0%, #6f5727 100%)',
+                    img: 'Products/MH-1003/AB.jpg', productUrl: 'product.html?id=MH-1003',
+                    desc: 'Hand-relieved golden bronze character crafted for heritage and transitional spaces.'
+                },
+                {
+                    code: 'ABZ', name: 'Antique Bronze',
+                    swatch: 'linear-gradient(135deg, #8b6a4b 0%, #4b3624 100%)',
+                    img: 'Products/MH-1009/ABZ.jpg', productUrl: 'product.html?id=MH-1009',
+                    desc: 'Deep earthy bronze patina highlighting knurled and sculpted textures.'
+                },
+                {
+                    code: 'MAB', name: 'Matt Antique Brass',
+                    swatch: 'linear-gradient(135deg, #a88d55 0%, #685530 100%)',
+                    img: 'Products/MH-1002/MAB.jpg', productUrl: 'product.html?id=MH-1002',
+                    desc: 'Low-sheen brushed antique brass offering understated luxury.'
+                },
+                {
+                    code: 'UBZ', name: 'Urban Bronze',
+                    swatch: 'linear-gradient(135deg, #6b5e4c 0%, #322b22 100%)',
+                    img: 'Products/MH-1002/UBZ.jpg', productUrl: 'product.html?id=MH-1002',
+                    desc: 'Dark architectural bronze tone ideal for bold contemporary contrast.'
+                },
+                {
+                    code: 'GM', name: 'Gun Metal',
+                    swatch: 'linear-gradient(135deg, #686b70 0%, #2f3237 100%)',
+                    img: 'Products/MH-1004/GM.jpg', productUrl: 'product.html?id=MH-1004',
+                    desc: 'Smoky dark metallic charcoal finish engineered for modern minimalist interiors.'
+                },
+                {
+                    code: 'PVD-MBL', name: 'PVD Matte Black',
+                    swatch: 'linear-gradient(135deg, #323236 0%, #141416 100%)',
+                    img: 'Products/MH-1022/PVD-MBL.jpg', productUrl: 'product.html?id=MH-1022',
+                    desc: 'Ultra-durable Physical Vapor Deposition matte black coating built for heavy traffic.'
+                },
+                {
+                    code: 'SS', name: 'Satin Stainless Steel',
+                    swatch: 'linear-gradient(135deg, #dadde0 0%, #9fa5ad 100%)',
+                    img: 'Products/MH-1007/SS.jpg', productUrl: 'product.html?id=MH-1007',
+                    desc: 'Architectural brushed steel appearance offering crisp industrial durability.'
+                },
+                {
+                    code: 'TWO-TONE', name: 'Black & White Grip',
+                    swatch: 'linear-gradient(135deg, #1b1b1d 50%, #f4f1ea 50%)',
+                    img: 'Products/MH-1028/White/PB-WHT.jpg', productUrl: 'product.html?id=MH-1028',
+                    desc: 'Bespoke contrasting black or ivory-white grip sleeves paired with brass, chrome, or nickel.'
+                }
+            ];
+
+            const showcase = document.getElementById('finishesShowcase');
+            const previewImg = document.getElementById('finishPreviewImg');
+            const previewTitle = document.getElementById('finishPreviewTitle');
+            const previewDesc = document.getElementById('finishPreviewDesc');
+            const previewBtn = document.getElementById('finishSampleBtn');
+
+            function selectFinish(item, activeTile) {
+                showcase.querySelectorAll('.finish-tile').forEach(t => t.classList.remove('active'));
+                if (activeTile) activeTile.classList.add('active');
+                previewImg.src = item.img;
+                previewImg.alt = item.name;
+                previewTitle.textContent = item.code + ' — ' + item.name;
+                previewDesc.textContent = item.desc;
+                previewBtn.href = item.productUrl;
+            }
+
+            if (showcase) {
+                FINISH_CATALOG.forEach((item, index) => {
+                    const tile = document.createElement('button');
+                    tile.type = 'button';
+                    tile.className = 'finish-tile' + (index === 0 ? ' active' : '');
+
+                    const orb = document.createElement('span');
+                    orb.className = 'finish-orb';
+                    orb.style.background = item.swatch;
+
+                    const meta = document.createElement('div');
+                    meta.className = 'finish-meta';
+                    const codeEl = document.createElement('strong');
+                    codeEl.textContent = item.code;
+                    const nameEl = document.createElement('span');
+                    nameEl.textContent = item.name;
+
+                    meta.appendChild(codeEl);
+                    meta.appendChild(nameEl);
+                    tile.appendChild(orb);
+                    tile.appendChild(meta);
+                    tile.addEventListener('click', () => selectFinish(item, tile));
+                    showcase.appendChild(tile);
+                });
+            }
+
+            // Scroll reveal
+            const fadeEls = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+            fadeEls.forEach(el => observer.observe(el));
+
+            // Scroll-to-top
+            const scrollTopBtn = document.getElementById('scrollToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) scrollTopBtn.classList.add('is-visible');
+                else scrollTopBtn.classList.remove('is-visible');
+            });
+            scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // Mobile menu
+            const hamburger = document.querySelector('.hamburger');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            if (hamburger && closeMenu && mobileMenu) {
+                hamburger.addEventListener('click', () => mobileMenu.classList.add('is-open'));
+                closeMenu.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
+                });
+            }
+        });
+    </script>
+</body>
+</html>

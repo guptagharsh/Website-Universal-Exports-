@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details — Universal Exports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: hsl(0, 0%, 98%);
+            --bg-surface: hsl(0, 0%, 100%);
+            --text-primary: hsl(240, 6%, 10%);
+            --text-secondary: hsl(240, 4%, 40%);
+            --border-color: hsla(240, 6%, 10%, 0.08);
+            --primary: hsl(45, 65%, 52%);
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --shadow-sm: 0 1px 2px hsla(0, 0%, 0%, 0.04), 0 2px 8px hsla(0, 0%, 0%, 0.04);
+            --shadow-md: 0 4px 12px hsla(0, 0%, 0%, 0.06), 0 12px 32px hsla(0, 0%, 0%, 0.08);
+            --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            --duration-base: 200ms;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-sans); background: var(--bg-base); color: var(--text-primary); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.01em; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: hsla(0, 0%, 100%, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000; padding: 0 5%; height: 90px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+        .hamburger { display: none; background: transparent; border: none; cursor: pointer; padding: 8px; }
+        .mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--bg-surface); z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transform: translateY(-20px);
+            transition: all var(--duration-base) var(--ease-standard);
+        }
+        .mobile-menu.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .close-menu { position: absolute; top: 24px; right: 24px; background: transparent; border: none; cursor: pointer; padding: 8px; }
+        .mobile-nav-links { display: flex; flex-direction: column; gap: 24px; text-align: center; }
+        .mobile-nav-links a { font-size: 24px; font-weight: 500; }
+
+        .page-wrap { margin-top: 90px; padding: 48px 5% 96px; }
+        .page-inner { max-width: 1200px; margin: 0 auto; }
+        .breadcrumb { font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; letter-spacing: 0.04em; }
+        .breadcrumb a:hover { color: var(--text-primary); }
+
+        .detail-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: start; }
+
+        .gallery-main {
+            border-radius: 16px; overflow: hidden; background: var(--bg-surface);
+            border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);
+            aspect-ratio: 1;
+        }
+        .gallery-main { cursor: zoom-in; }
+        .gallery-main img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease, transform 0.35s ease; }
+        .gallery-main.zooming { cursor: zoom-out; }
+        .gallery-main.zooming img { transform: scale(4); }
+        .thumb-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 14px; }
+        .thumb-btn {
+            border: 2px solid var(--border-color); border-radius: 10px; overflow: hidden;
+            background: var(--bg-surface); cursor: pointer; padding: 0; aspect-ratio: 1;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .thumb-btn:hover { transform: translateY(-2px); }
+        .thumb-btn.active { border-color: var(--primary); }
+        .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .thumb-btn:focus-visible, .finish-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+        .detail-code { color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 2px; margin: 10px 0 18px; }
+        .detail-name { font-size: 44px; }
+        .detail-desc { color: var(--text-secondary); font-size: 16px; margin: 16px 0 28px; max-width: 520px; }
+
+        .selected-finish {
+            display: inline-flex; align-items: baseline; gap: 10px;
+            background: var(--bg-surface); border: 1px solid var(--border-color);
+            border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; font-size: 14px;
+        }
+        .selected-finish strong { font-size: 18px; letter-spacing: 1px; }
+        .selected-finish span { color: var(--text-secondary); }
+
+        .filter-title { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 12px; display: block; }
+        .finish-options { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+        .finish-btn {
+            background: transparent; border: 2px solid var(--border-color);
+            padding: 9px 18px; font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+            cursor: pointer; border-radius: 8px; color: var(--text-secondary); transition: all 0.2s ease;
+        }
+        .finish-btn:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+        .finish-btn.active { border-color: var(--primary); color: var(--text-primary); }
+
+        .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; font-size: 14px; }
+        .spec-table td { padding: 11px 4px; border-bottom: 1px solid var(--border-color); }
+        .spec-table td:first-child { color: var(--text-secondary); width: 42%; }
+
+        .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+        .btn-primary {
+            background: var(--text-primary); color: #fff; padding: 14px 30px; font-size: 14px; font-weight: 500;
+            border: 1px solid var(--text-primary); border-radius: 8px; cursor: pointer; display: inline-block;
+        }
+        .btn-outline {
+            background: transparent; color: var(--text-primary); padding: 14px 30px; font-size: 14px; font-weight: 500;
+            border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; display: inline-block;
+        }
+        .btn-outline:hover { border-color: var(--text-secondary); }
+
+        .prev-next { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border-color); padding-top: 24px; font-size: 14px; }
+        .prev-next a { color: var(--text-secondary); }
+        .prev-next a:hover { color: var(--text-primary); }
+
+        .footer { background: var(--text-primary); color: var(--bg-base); padding: 56px 5% 36px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .detail-grid { grid-template-columns: 1fr; gap: 36px; }
+            .detail-name { font-size: 34px; }
+        }
+        @media (max-width: 640px) {
+            .navbar { height: 72px; }
+            .page-wrap { margin-top: 72px; padding: 32px 5% 64px; }
+            .detail-name { font-size: 30px; }
+            .thumb-row { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">UNIVERSAL EXPORTS</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="door-hardware.html" class="active">Door Hardware</a>
+            <a href="#">Cabinet Hardware</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="#">Support</a>
+        </nav>
+        <div>
+            <button class="hamburger" aria-label="Toggle Menu">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu">
+        <button class="close-menu" aria-label="Close Menu">
+            <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <nav class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="door-hardware.html">Door Hardware</a>
+            <a href="#">Cabinet Hardware</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="#">Support</a>
+        </nav>
+    </div>
+
+    <div class="page-wrap">
+        <div class="page-inner">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> &nbsp;/&nbsp;
+                <a href="door-hardware.html">Door Hardware</a> &nbsp;/&nbsp;
+                <a id="crumbCategory" href="door-hardware.html?category=lever-on-rose">Lever on Rose</a> &nbsp;/&nbsp;
+                <span id="crumbName">Door Handle MH-1002</span>
+            </div>
+
+            <div class="detail-grid">
+                <!-- Gallery -->
+                <div>
+                    <div class="gallery-main">
+                        <img id="mainImage" src="Products/MH-1002/SB.jpg" alt="Door Handle MH-1002 — SB">
+                    </div>
+                    <div class="thumb-row" id="thumbRow"></div>
+                </div>
+
+                <!-- Details -->
+                <div>
+                    <h1 class="detail-name" id="productName">Door Handle MH-1002</h1>
+                    <p class="detail-code" id="productCode">MH-1002</p>
+                    <p class="detail-desc" id="productDesc">Solid brass door hardware, precision-crafted and hand-finished for enduring quality.</p>
+
+                    <div class="selected-finish">Finish: <strong id="selectedFinishCode">SB</strong> <span id="selectedFinishName">Satin Brass</span></div>
+
+                    <div class="finishes-selector">
+                        <span class="filter-title">Finishes</span>
+                        <div class="finish-options" id="finishButtons"></div>
+                    </div>
+
+                    <table class="spec-table">
+                        <tr><td>Category</td><td id="specCategory">Lever on Rose</td></tr>
+                        <tr><td>Material</td><td>Solid Brass</td></tr>
+                        <tr><td>Application</td><td>Doors</td></tr>
+                        <tr><td>Available Finishes</td><td id="specFinishCount">6 (SB, PB, BN, MAB, ABZ, UBZ)</td></tr>
+                        <tr><td>Product Code</td><td id="specCode">MH-1002</td></tr>
+                    </table>
+
+                    <div class="cta-row">
+                        <a class="btn-primary" id="enquireBtn" href="https://wa.me/1234567890" target="_blank">Enquire on WhatsApp</a>
+                        <a class="btn-outline" id="backCategoryBtn" href="door-hardware.html?category=lever-on-rose">← Back to Lever on Rose</a>
+                    </div>
+
+                    <div class="prev-next">
+                        <a id="prevLink" href="product.html?id=MH-1034">← Previous Product</a>
+                        <a id="nextLink" href="product.html?id=MH-1003">Next Product →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>Universal Exports — Door Hardware</div>
+            <div><a href="door-hardware.html">← Back to Door Hardware</a></div>
+        </div>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="search.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const FINISH_NAMES = window.FINISH_NAMES || {};
+            const PRODUCTS = window.DOOR_PRODUCTS || [];
+            const SUBCATEGORIES = window.DOOR_SUBCATEGORIES || [];
+            if (!PRODUCTS.length) return;
+
+            const params = new URLSearchParams(window.location.search);
+            const rawId = params.get('id');
+            let currentIndex = PRODUCTS.findIndex(p => p.id === rawId);
+            if (currentIndex === -1) currentIndex = 0;
+
+            const product = PRODUCTS[currentIndex];
+            const category = SUBCATEGORIES.find(c => c.id === product.category) || {
+                id: product.category || 'lever-on-rose',
+                name: 'Lever on Rose'
+            };
+            const categoryUrl = 'door-hardware.html?category=' + encodeURIComponent(category.id);
+            const categoryProducts = PRODUCTS.filter(p => p.category === category.id);
+            const catIndex = categoryProducts.findIndex(p => p.id === product.id);
+            const finishes = product.finishes;
+            const mainImage = document.getElementById('mainImage');
+            const thumbRow = document.getElementById('thumbRow');
+            const finishButtons = document.getElementById('finishButtons');
+            const selectedCode = document.getElementById('selectedFinishCode');
+            const selectedName = document.getElementById('selectedFinishName');
+            const enquireBtn = document.getElementById('enquireBtn');
+
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('crumbName').textContent = product.name;
+            document.getElementById('crumbCategory').textContent = category.name;
+            document.getElementById('crumbCategory').href = categoryUrl;
+            document.getElementById('specCategory').textContent = category.name;
+            document.getElementById('backCategoryBtn').textContent = '← Back to ' + category.name;
+            document.getElementById('backCategoryBtn').href = categoryUrl;
+            document.getElementById('productCode').textContent = product.code;
+            document.getElementById('productDesc').textContent = product.desc;
+            document.getElementById('specCode').textContent = product.code;
+            document.getElementById('specFinishCount').textContent =
+                finishes.length + ' (' + finishes.join(', ') + ')';
+            document.title = product.name + ' — ' + category.name + ' — Universal Exports';
+
+            const navList = categoryProducts.length ? categoryProducts : PRODUCTS;
+            const navIndex = categoryProducts.length ? catIndex : currentIndex;
+            const prevProduct = navList[(navIndex - 1 + navList.length) % navList.length];
+            const nextProduct = navList[(navIndex + 1) % navList.length];
+            document.getElementById('prevLink').href = 'product.html?id=' + encodeURIComponent(prevProduct.id);
+            document.getElementById('nextLink').href = 'product.html?id=' + encodeURIComponent(nextProduct.id);
+
+            function imageFor(finish) {
+                return window.getProductImage(product, finish);
+            }
+
+            function selectFinish(finish, instant) {
+                const src = imageFor(finish);
+                if (instant) {
+                    mainImage.src = src;
+                    mainImage.alt = product.name + ' — ' + finish;
+                    mainImage.style.opacity = '1';
+                } else {
+                    mainImage.style.opacity = '0';
+                    setTimeout(() => {
+                        mainImage.src = src;
+                        mainImage.alt = product.name + ' — ' + finish;
+                        mainImage.style.opacity = '1';
+                    }, 150);
+                }
+                selectedCode.textContent = finish;
+                selectedName.textContent = FINISH_NAMES[finish] || finish;
+                finishButtons.querySelectorAll('.finish-btn').forEach(b => {
+                    b.classList.toggle('active', b.dataset.finish === finish);
+                });
+                thumbRow.querySelectorAll('.thumb-btn').forEach(b => {
+                    b.classList.toggle('active', b.dataset.finish === finish);
+                });
+                enquireBtn.href = 'https://wa.me/1234567890?text='
+                    + encodeURIComponent('Enquiry: ' + product.name + ' (' + product.code + '), Finish: ' + finish);
+            }
+
+            const initialFinish = product.defaultFinish && finishes.includes(product.defaultFinish)
+                ? product.defaultFinish
+                : finishes[0];
+
+            finishes.forEach((finish) => {
+                const isInitial = finish === initialFinish;
+
+                const btn = document.createElement('button');
+                btn.className = 'finish-btn' + (isInitial ? ' active' : '');
+                btn.dataset.finish = finish;
+                btn.title = FINISH_NAMES[finish] || finish;
+                btn.textContent = finish;
+                btn.addEventListener('click', () => selectFinish(finish, false));
+                finishButtons.appendChild(btn);
+
+                const thumb = document.createElement('button');
+                thumb.className = 'thumb-btn' + (isInitial ? ' active' : '');
+                thumb.dataset.finish = finish;
+                thumb.setAttribute('aria-label', 'View finish ' + finish);
+                const img = document.createElement('img');
+                img.src = imageFor(finish);
+                img.alt = product.name + ' — ' + finish;
+                img.loading = 'lazy';
+                thumb.appendChild(img);
+                thumb.addEventListener('click', () => selectFinish(finish, false));
+                thumbRow.appendChild(thumb);
+            });
+
+            selectFinish(initialFinish, true);
+
+            // Real magnifier zoom — image zooms into the exact point under the cursor
+            const galleryMain = document.querySelector('.gallery-main');
+            function zoomOriginFromEvent(e) {
+                const rect = galleryMain.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                mainImage.style.transformOrigin =
+                    Math.min(100, Math.max(0, x)).toFixed(2) + '% ' +
+                    Math.min(100, Math.max(0, y)).toFixed(2) + '%';
+            }
+            galleryMain.addEventListener('mouseenter', () => galleryMain.classList.add('zooming'));
+            galleryMain.addEventListener('mousemove', zoomOriginFromEvent);
+            galleryMain.addEventListener('mouseleave', () => galleryMain.classList.remove('zooming'));
+            // Touch support — tap toggles zoom at the tapped point (mouse uses hover)
+            let touchUsed = false;
+            galleryMain.addEventListener('touchstart', () => { touchUsed = true; }, { passive: true });
+            galleryMain.addEventListener('click', (e) => {
+                if (!touchUsed) return;
+                if (galleryMain.classList.contains('zooming')) {
+                    galleryMain.classList.remove('zooming');
+                } else {
+                    zoomOriginFromEvent(e);
+                    galleryMain.classList.add('zooming');
+                }
+            });
+
+            // Mobile menu
+            const hamburger = document.querySelector('.hamburger');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            if (hamburger && closeMenu && mobileMenu) {
+                hamburger.addEventListener('click', () => mobileMenu.classList.add('is-open'));
+                closeMenu.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
+                });
+            }
+        });
+    </script>
+</body>
+</html>
