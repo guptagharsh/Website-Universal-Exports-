@@ -123,6 +123,8 @@
                 flex: 1;
             }
             .nav-search-title {
+                font-family: var(--font-serif, 'Plus Jakarta Sans', 'Inter', sans-serif);
+                font-variant-numeric: lining-nums tabular-nums;
                 font-size: 13.5px;
                 font-weight: 600;
                 color: var(--text-primary, #18181b);
@@ -131,6 +133,7 @@
                 text-overflow: ellipsis;
             }
             .nav-search-sub {
+                font-variant-numeric: lining-nums tabular-nums;
                 font-size: 11.5px;
                 color: var(--text-secondary, #666);
                 margin-top: 2px;
