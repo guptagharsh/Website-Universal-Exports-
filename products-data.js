@@ -1,5 +1,5 @@
 /**
- * Shared Door Hardware catalog data used by door-hardware.html and product.html.
+ * Shared Door Hardware catalog data used by door-hardware.html, product.html, and search.js.
  */
 window.FINISH_NAMES = {
     SC: 'Satin Chrome',
@@ -7,17 +7,23 @@ window.FINISH_NAMES = {
     PN: 'Polished Nickel',
     PC: 'Polished Chrome',
     PB: 'Polished Brass',
+    CP: 'Chrome Plate',
     MB: 'Matte Black',
     MBL: 'Matte Black',
     'PVD-MBL': 'PVD Matte Black',
+    'RG-PVD': 'Rose Gold PVD',
     AB: 'Antique Brass',
     ABZ: 'Antique Bronze',
+    DBZ: 'Dark Bronze',
     MAB: 'Matt Antique Brass',
     UBZ: 'Urban Bronze',
     BN: 'Brushed Nickel',
     SN: 'Satin Nickel',
     GM: 'Gun Metal',
     SS: 'Satin Stainless Steel',
+    'SC-CP': 'Satin Chrome / Chrome Plate',
+    'PN-SN': 'Polished Nickel / Satin Nickel',
+    'CP-MBL': 'Chrome Plate / Matte Black',
     'SC-BLK': 'Satin Chrome / Black',
     'SB-BLK': 'Satin Brass / Black',
     'PN-BLK': 'Polished Nickel / Black',
@@ -78,8 +84,12 @@ window.DOOR_SUBCATEGORIES = [
 
 const DEFAULT_DESC = 'Solid brass door hardware, precision-crafted and hand-finished for enduring quality.';
 const CLASSIC_FINISHES = ['SC', 'SB', 'PN', 'PC', 'PB', 'PVD-MBL'];
+const STANDARD_ROSE_FINISHES = ['SC', 'PC', 'AB', 'MBL'];
+const SEVEN_ROSE_FINISHES = ['SC', 'SN', 'PN', 'PC', 'PB', 'AB', 'MBL'];
+const ARCH_BRONZE_FINISHES = ['SB', 'PB', 'BN', 'MAB', 'ABZ', 'UBZ'];
 
 function mhProduct(id, finishes, defaultFinish, finishFiles, category) {
+    const resolvedFinishes = finishes || CLASSIC_FINISHES;
     return {
         id,
         category: category || 'lever-on-rose',
@@ -87,22 +97,28 @@ function mhProduct(id, finishes, defaultFinish, finishFiles, category) {
         code: id,
         folder: id,
         ext: '.jpg',
-        finishes: finishes || CLASSIC_FINISHES,
-        defaultFinish: defaultFinish || 'SC',
+        finishes: resolvedFinishes,
+        defaultFinish: defaultFinish || resolvedFinishes[0],
         finishFiles: finishFiles || null,
         desc: DEFAULT_DESC
     };
 }
 
 window.DOOR_PRODUCTS = [
-    mhProduct('MH-1002', ['SB', 'PB', 'BN', 'MAB', 'ABZ', 'UBZ'], 'SB'),
+    mhProduct('MH-1001', ['SB', 'CP', 'MAB', 'MBL'], 'SB'),
+    mhProduct('MH-1002', ARCH_BRONZE_FINISHES, 'SB'),
     mhProduct('MH-1003', ['SB', 'PB', 'PC', 'SN', 'AB', 'MBL'], 'SB'),
     mhProduct('MH-1004', ['SB', 'MB', 'GM', 'MAB', 'UBZ'], 'SB'),
-    mhProduct('MH-1005', ['SB', 'PB', 'BN', 'MAB', 'ABZ', 'UBZ'], 'SB'),
+    mhProduct('MH-1005', ARCH_BRONZE_FINISHES, 'SB'),
+    mhProduct('MH-1006', ['CP', 'MAB', 'MBL', 'RG-PVD'], 'CP'),
     mhProduct('MH-1007', ['SB', 'SS', 'MAB', 'UBZ'], 'SB'),
-    mhProduct('MH-1008', ['SB', 'PB', 'BN', 'MAB', 'ABZ', 'UBZ'], 'SB'),
-    mhProduct('MH-1009', ['SB', 'PB', 'BN', 'MAB', 'ABZ', 'UBZ'], 'SB'),
+    mhProduct('MH-1008', ARCH_BRONZE_FINISHES, 'SB'),
+    mhProduct('MH-1009', ARCH_BRONZE_FINISHES, 'SB'),
     mhProduct('MH-1010', ['SB', 'PB', 'BN', 'MB', 'MAB', 'ABZ', 'UBZ'], 'SB'),
+    mhProduct('MH-1011', ['SC', 'SB', 'PC', 'PB', 'DBZ', 'MBL'], 'SC'),
+    mhProduct('MH-1012', ['SN'], 'SN'),
+    mhProduct('MH-1013', ['PN', 'PC', 'PB', 'DBZ', 'MBL'], 'PN'),
+    mhProduct('MH-1015', ['SC', 'SN', 'PC', 'PB', 'DBZ', 'MBL'], 'SC'),
     mhProduct('MH-1020', ['SB', 'PB', 'MB', 'MAB', 'ABZ', 'UBZ'], 'SB'),
     mhProduct('MH-1022'),
     mhProduct('MH-1023'),
@@ -131,7 +147,40 @@ window.DOOR_PRODUCTS = [
     mhProduct('MH-1031'),
     mhProduct('MH-1032'),
     mhProduct('MH-1033'),
-    mhProduct('MH-1034')
+    mhProduct('MH-1034'),
+    mhProduct('MH-1035'),
+    mhProduct('MH-1037', STANDARD_ROSE_FINISHES, 'SC'),
+    mhProduct('MH-1038', ['AB'], 'AB'),
+    mhProduct('MH-1041', STANDARD_ROSE_FINISHES, 'SC'),
+    mhProduct('MH-1042', ['SC-CP', 'AB', 'MBL'], 'SC-CP'),
+    mhProduct('MH-1051', SEVEN_ROSE_FINISHES, 'SC'),
+    mhProduct('MH-1052', SEVEN_ROSE_FINISHES, 'SC'),
+    mhProduct('MH-1053', ['SC-CP', 'PN-SN', 'CP-MBL', 'MBL'], 'SC-CP', {
+        'SC-CP': 'SC_CP.jpg',
+        'PN-SN': 'PN_SN.jpg'
+    }),
+    mhProduct('MH-1054', ['SC-CP', 'PN', 'PC', 'AB', 'MBL'], 'SC-CP', {
+        'SC-CP': 'SCCP.jpg'
+    }),
+    mhProduct('MH-1055', SEVEN_ROSE_FINISHES, 'SC'),
+    mhProduct('MH-1057', ['SC', 'SC-CP', 'PN-SN', 'PC', 'AB', 'MBL'], 'SC', {
+        'SC-CP': 'SC_CP.jpg',
+        'PN-SN': 'PN_SN.jpg'
+    }),
+    mhProduct('MH-1062', ['SC', 'PN', 'PC', 'AB', 'MBL'], 'SC'),
+    mhProduct('MH-1068', ['SC-CP', 'AB', 'MBL'], 'SC-CP', {
+        'SC-CP': 'SC_CP.jpg'
+    }),
+    mhProduct('MH-1069', ['SC-CP', 'PN-SN'], 'SC-CP', {
+        'SC-CP': 'SC_CP.jpg',
+        'PN-SN': 'PN_SN.jpg'
+    }),
+    mhProduct('MH-1071', ['SC-CP'], 'SC-CP', {
+        'SC-CP': 'SC_CP.jpg'
+    }),
+    mhProduct('MH-1073', STANDARD_ROSE_FINISHES, 'SC'),
+    mhProduct('MH-1074', STANDARD_ROSE_FINISHES, 'SC'),
+    mhProduct('MH-1079', STANDARD_ROSE_FINISHES, 'SC')
 ];
 
 /**
