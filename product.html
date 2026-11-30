@@ -143,7 +143,7 @@
             <a href="index.html">Home</a>
             <a href="our-story.html">Our Story</a>
             <a href="door-hardware.html" class="active">Door Hardware</a>
-            <a href="#">Cabinet Hardware</a>
+            <a href="cabinet-hardware.html">Cabinet Hardware</a>
             <a href="solutions.html">Solutions</a>
             <a href="#">Support</a>
         </nav>
@@ -169,7 +169,7 @@
             <a href="index.html">Home</a>
             <a href="our-story.html">Our Story</a>
             <a href="door-hardware.html">Door Hardware</a>
-            <a href="#">Cabinet Hardware</a>
+            <a href="cabinet-hardware.html">Cabinet Hardware</a>
             <a href="solutions.html">Solutions</a>
             <a href="#">Support</a>
         </nav>
@@ -240,8 +240,11 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const FINISH_NAMES = window.FINISH_NAMES || {};
-            const PRODUCTS = window.DOOR_PRODUCTS || [];
-            const SUBCATEGORIES = window.DOOR_SUBCATEGORIES || [];
+            const DOOR_PRODUCTS = window.DOOR_PRODUCTS || [];
+            const CABINET_PRODUCTS = window.CABINET_PRODUCTS || [];
+            const PRODUCTS = [...DOOR_PRODUCTS, ...CABINET_PRODUCTS];
+            const DOOR_SUBS = window.DOOR_SUBCATEGORIES || [];
+            const CABINET_SUBS = window.CABINET_SUBCATEGORIES || [];
             if (!PRODUCTS.length) return;
 
             const params = new URLSearchParams(window.location.search);
@@ -250,11 +253,15 @@
             if (currentIndex === -1) currentIndex = 0;
 
             const product = PRODUCTS[currentIndex];
+            const isCabinet = CABINET_SUBS.some(c => c.id === product.category);
+            const sectionTitle = isCabinet ? 'Cabinet Hardware' : 'Door Hardware';
+            const sectionUrl = isCabinet ? 'cabinet-hardware.html' : 'door-hardware.html';
+            const SUBCATEGORIES = isCabinet ? CABINET_SUBS : DOOR_SUBS;
             const category = SUBCATEGORIES.find(c => c.id === product.category) || {
                 id: product.category || 'lever-on-rose',
                 name: 'Lever on Rose'
             };
-            const categoryUrl = 'door-hardware.html?category=' + encodeURIComponent(category.id);
+            const categoryUrl = sectionUrl + '?category=' + encodeURIComponent(category.id);
             const categoryProducts = PRODUCTS.filter(p => p.category === category.id);
             const catIndex = categoryProducts.findIndex(p => p.id === product.id);
             const finishes = product.finishes;
@@ -265,6 +272,11 @@
             const selectedName = document.getElementById('selectedFinishName');
             const enquireBtn = document.getElementById('enquireBtn');
 
+            const sectionCrumb = document.querySelector('.breadcrumb a[href="door-hardware.html"]');
+            if (sectionCrumb) {
+                sectionCrumb.textContent = sectionTitle;
+                sectionCrumb.href = sectionUrl;
+            }
             document.getElementById('productName').textContent = product.name;
             document.getElementById('crumbName').textContent = product.name;
             document.getElementById('crumbCategory').textContent = category.name;

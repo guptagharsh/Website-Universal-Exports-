@@ -82,6 +82,41 @@ window.DOOR_SUBCATEGORIES = [
     }
 ];
 
+window.CABINET_SUBCATEGORIES = [
+    {
+        id: 'cupboard-knobs',
+        name: 'Cupboard Knobs',
+        description: 'Architectural solid brass and metal knobs crafted for cabinets, drawers, and joinery.',
+        image: null
+    },
+    {
+        id: 'cupboard-handles',
+        name: 'Cupboard Handles',
+        description: 'Precision-machined cupboard handles in contemporary, knurled, and classic profiles.',
+        image: null
+    },
+    {
+        id: 'cupboard-pulls',
+        name: 'Cupboard Pulls',
+        description: 'Sleek bar pulls, flush pulls, and edge pulls designed for kitchens and wardrobes.',
+        image: null
+    },
+    {
+        id: 'backplates',
+        name: 'Backplates',
+        description: 'Coordinated decorative backplates to elevate cabinet knobs and handles.',
+        image: null
+    },
+    {
+        id: 'cabinet-accessories',
+        name: 'Cabinet Accessories',
+        description: 'Matching catches, latches, bolts, and finishing accessories for fine cabinetry.',
+        image: null
+    }
+];
+
+window.CABINET_PRODUCTS = [];
+
 const DEFAULT_DESC = 'Solid brass door hardware, precision-crafted and hand-finished for enduring quality.';
 const CLASSIC_FINISHES = ['SC', 'SB', 'PN', 'PC', 'PB', 'PVD-MBL'];
 const STANDARD_ROSE_FINISHES = ['SC', 'PC', 'AB', 'MBL'];

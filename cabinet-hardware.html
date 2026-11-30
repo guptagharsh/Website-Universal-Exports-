@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet Hardware — Universal Exports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: hsl(0, 0%, 98%);
+            --bg-surface: hsl(0, 0%, 100%);
+            --text-primary: hsl(240, 6%, 10%);
+            --text-secondary: hsl(240, 4%, 40%);
+            --border-color: hsla(240, 6%, 10%, 0.08);
+            --primary: hsl(45, 65%, 52%);
+            --primary-hover: hsl(45, 65%, 45%);
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            --shadow-sm: 0 1px 2px hsla(0, 0%, 0%, 0.04), 0 2px 8px hsla(0, 0%, 0%, 0.04);
+            --shadow-md: 0 4px 12px hsla(0, 0%, 0%, 0.06), 0 12px 32px hsla(0, 0%, 0%, 0.08);
+            --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            --duration-fast: 120ms;
+            --duration-base: 200ms;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-sans);
+            font-variant-numeric: lining-nums tabular-nums;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .serif { font-family: var(--font-serif); letter-spacing: -0.01em; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: hsla(0, 0%, 100%, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000; padding: 0 5%; height: 90px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-secondary); transition: color var(--duration-fast) var(--ease-standard); }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a.active { color: var(--text-primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
+
+        .hamburger { display: none; background: transparent; border: none; color: var(--text-primary); cursor: pointer; padding: 8px; }
+        .mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--bg-surface); z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transform: translateY(-20px);
+            transition: all var(--duration-base) var(--ease-standard);
+        }
+        .mobile-menu.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .close-menu { position: absolute; top: 24px; right: 24px; background: transparent; border: none; cursor: pointer; padding: 8px; }
+        .mobile-nav-links { display: flex; flex-direction: column; gap: 24px; text-align: center; }
+        .mobile-nav-links a { font-size: 24px; font-weight: 500; }
+
+        .page-hero { margin-top: 90px; padding: 64px 5% 32px; background: #fff; border-bottom: 1px solid var(--border-color); }
+        .page-hero-inner { max-width: 1400px; margin: 0 auto; }
+        .breadcrumb { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; letter-spacing: 0.04em; }
+        .breadcrumb a:hover { color: var(--text-primary); }
+        .page-hero h1 { font-size: 48px; margin-bottom: 12px; }
+        .page-hero p { color: var(--text-secondary); font-size: 17px; max-width: 640px; }
+
+        .products-section { padding: 64px 5% 100px; }
+        .products-inner { max-width: 1400px; margin: 0 auto; }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+        .product-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard);
+        }
+        .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+        .product-image-wrapper {
+            position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden;
+            background: var(--bg-base); border: 1px solid var(--border-color);
+        }
+        .product-main-image { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
+        .product-info { margin-top: 20px; text-align: center; }
+        .product-name { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 6px; }
+        .product-code { color: var(--text-secondary); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+
+        .view-details-btn {
+            display: inline-block; margin-top: 22px; padding: 12px 28px;
+            border: 1px solid var(--border-color); border-radius: 8px;
+            font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+            transition: all 0.2s ease;
+        }
+        .view-details-btn:hover { border-color: var(--text-primary); transform: translateY(-2px); }
+
+        .back-link {
+            display: inline-block; margin-top: 18px;
+            font-size: 13px; font-weight: 600; color: var(--text-secondary);
+            letter-spacing: 0.04em; transition: color var(--duration-fast) var(--ease-standard);
+        }
+        .back-link:hover { color: var(--text-primary); }
+
+        .category-placeholder {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+            background: linear-gradient(145deg, hsl(0, 0%, 97%), hsl(45, 25%, 94%));
+            color: var(--text-secondary); padding: 24px; text-align: center;
+        }
+        .category-placeholder-badge {
+            font-family: var(--font-serif); font-size: 28px; font-weight: 500;
+            color: var(--text-primary); letter-spacing: 0.02em;
+        }
+        .category-placeholder-label {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state {
+            background: var(--bg-surface); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 64px 32px; text-align: center;
+            box-shadow: var(--shadow-sm); max-width: 640px; margin: 0 auto;
+        }
+        .empty-state h2 { font-size: 28px; margin-bottom: 12px; }
+        .empty-state p { color: var(--text-secondary); font-size: 15px; margin-bottom: 8px; }
+
+        .footer { background: var(--text-primary); color: var(--bg-base); padding: 64px 5% 40px; }
+        .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--text-secondary); }
+
+        .fab-scroll {
+            position: fixed; bottom: 32px; right: 32px; width: 52px; height: 52px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg-surface); border: 1px solid var(--border-color);
+            cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(16px);
+            transition: all var(--duration-base) var(--ease-standard); z-index: 999;
+        }
+        .fab-scroll.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.is-visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .page-hero h1 { font-size: 38px; }
+        }
+        @media (max-width: 640px) {
+            .navbar { height: 72px; }
+            .page-hero { margin-top: 72px; padding: 48px 5% 24px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .page-hero h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">UNIVERSAL EXPORTS</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="door-hardware.html">Door Hardware</a>
+            <a href="cabinet-hardware.html" class="active">Cabinet Hardware</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="#">Support</a>
+        </nav>
+        <div>
+            <button class="hamburger" aria-label="Toggle Menu">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu">
+        <button class="close-menu" aria-label="Close Menu">
+            <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <nav class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="our-story.html">Our Story</a>
+            <a href="door-hardware.html">Door Hardware</a>
+            <a href="cabinet-hardware.html">Cabinet Hardware</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="#">Support</a>
+        </nav>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb" id="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Cabinet Hardware</div>
+            <h1 id="heroTitle">Cabinet Hardware</h1>
+            <p id="heroSubtitle">Explore our 5 architectural cabinet hardware collections.</p>
+            <div id="heroBackWrap" style="display: none;">
+                <a class="back-link" href="cabinet-hardware.html">← All Cabinet Hardware Categories</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="products-section">
+        <div class="products-inner">
+            <div class="products-grid" id="productsGrid"></div>
+            <div id="emptyStateContainer"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>Universal Exports — Cabinet Hardware</div>
+            <div><a href="index.html">← Back to Home</a></div>
+        </div>
+    </footer>
+
+    <div class="fab-scroll" id="scrollToTop" aria-label="Scroll to top">↑</div>
+
+    <script src="products-data.js"></script>
+    <script src="search.js"></script>
+    <script>window.CATALOG_SECTION = 'cabinet';</script>
+    <script src="catalog-page.js"></script>
+</body>
+</html>

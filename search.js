@@ -209,8 +209,8 @@
     }
 
     function searchCatalog(rawQuery) {
-        const products = window.DOOR_PRODUCTS || [];
-        const subcategories = window.DOOR_SUBCATEGORIES || [];
+        const products = [...(window.DOOR_PRODUCTS || []), ...(window.CABINET_PRODUCTS || [])];
+        const subcategories = [...(window.DOOR_SUBCATEGORIES || []), ...(window.CABINET_SUBCATEGORIES || [])];
         const finishNames = window.FINISH_NAMES || {};
 
         const q = rawQuery.trim().toLowerCase();
