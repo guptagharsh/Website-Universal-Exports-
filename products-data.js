@@ -7,6 +7,7 @@ window.FINISH_NAMES = {
     PN: 'Polished Nickel',
     PC: 'Polished Chrome',
     PB: 'Polished Brass',
+    EB: 'Electro Brass',
     CP: 'Chrome Plate',
     MB: 'Matte Black',
     MBL: 'Matte Black',
@@ -48,7 +49,7 @@ window.DOOR_SUBCATEGORIES = [
         id: 'lever-on-backplate',
         name: 'Lever on Backplate',
         description: 'Classic and contemporary lever handles on lock, latch, and euro profile backplates.',
-        image: null
+        image: 'Products/Lever on Backplate/MH-1043/SC.jpg'
     },
     {
         id: 'pull-handles',
@@ -122,15 +123,16 @@ const CLASSIC_FINISHES = ['SC', 'SB', 'PN', 'PC', 'PB', 'PVD-MBL'];
 const STANDARD_ROSE_FINISHES = ['SC', 'PC', 'AB', 'MBL'];
 const SEVEN_ROSE_FINISHES = ['SC', 'SN', 'PN', 'PC', 'PB', 'AB', 'MBL'];
 const ARCH_BRONZE_FINISHES = ['SB', 'PB', 'BN', 'MAB', 'ABZ', 'UBZ'];
+const BACKPLATE_EB_FINISHES = ['SC', 'PC', 'EB'];
 
-function mhProduct(id, finishes, defaultFinish, finishFiles, category) {
+function mhProduct(id, finishes, defaultFinish, finishFiles, category, folder) {
     const resolvedFinishes = finishes || CLASSIC_FINISHES;
     return {
         id,
         category: category || 'lever-on-rose',
         name: 'Door Handle ' + id,
         code: id,
-        folder: id,
+        folder: folder || id,
         ext: '.jpg',
         finishes: resolvedFinishes,
         defaultFinish: defaultFinish || resolvedFinishes[0],
@@ -138,6 +140,31 @@ function mhProduct(id, finishes, defaultFinish, finishFiles, category) {
         desc: DEFAULT_DESC
     };
 }
+
+function backplateProduct(id, finishes) {
+    return mhProduct(
+        id,
+        finishes || STANDARD_ROSE_FINISHES,
+        'SC',
+        null,
+        'lever-on-backplate',
+        'Lever on Backplate/' + id
+    );
+}
+
+const BACKPLATE_STANDARD_IDS = [
+    'MH-1043', 'MH-1044', 'MH-1045', 'MH-1046',
+    'MH-1047', 'MH-1048', 'MH-1049', 'MH-1050',
+    'MH-1075', 'MH-1076', 'MH-1077', 'MH-1078',
+    'MH-1080', 'MH-1081', 'MH-1082', 'MH-1083'
+];
+const BACKPLATE_EB_PREFIX_IDS = [
+    'MH-1084', 'MH-1085', 'MH-1086', 'MH-1087',
+    'MH-1088', 'MH-1089', 'MH-1090', 'MH-1091',
+    'MH-1092', 'MH-1093', 'MH-1094', 'MH-1095',
+    'MH-1096', 'MH-1097'
+];
+const BACKPLATE_EB_SUFFIX_IDS = ['MH-1099', 'MH-1100', 'MH-1101'];
 
 window.DOOR_PRODUCTS = [
     mhProduct('MH-1001', ['SB', 'CP', 'MAB', 'MBL'], 'SB'),
@@ -215,7 +242,11 @@ window.DOOR_PRODUCTS = [
     }),
     mhProduct('MH-1073', STANDARD_ROSE_FINISHES, 'SC'),
     mhProduct('MH-1074', STANDARD_ROSE_FINISHES, 'SC'),
-    mhProduct('MH-1079', STANDARD_ROSE_FINISHES, 'SC')
+    mhProduct('MH-1079', STANDARD_ROSE_FINISHES, 'SC'),
+    ...BACKPLATE_STANDARD_IDS.map(id => backplateProduct(id)),
+    ...BACKPLATE_EB_PREFIX_IDS.map(id => backplateProduct(id, BACKPLATE_EB_FINISHES)),
+    backplateProduct('MH-1098', ['SC', 'PC', 'SB']),
+    ...BACKPLATE_EB_SUFFIX_IDS.map(id => backplateProduct(id, BACKPLATE_EB_FINISHES))
 ];
 
 /**
