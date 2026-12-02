@@ -125,7 +125,7 @@ const SEVEN_ROSE_FINISHES = ['SC', 'SN', 'PN', 'PC', 'PB', 'AB', 'MBL'];
 const ARCH_BRONZE_FINISHES = ['SB', 'PB', 'BN', 'MAB', 'ABZ', 'UBZ'];
 const BACKPLATE_EB_FINISHES = ['SC', 'PC', 'EB'];
 
-function mhProduct(id, finishes, defaultFinish, finishFiles, category, folder) {
+function mhProduct(id, finishes, defaultFinish, finishFiles, category, folder, details) {
     const resolvedFinishes = finishes || CLASSIC_FINISHES;
     return {
         id,
@@ -137,7 +137,8 @@ function mhProduct(id, finishes, defaultFinish, finishFiles, category, folder) {
         finishes: resolvedFinishes,
         defaultFinish: defaultFinish || resolvedFinishes[0],
         finishFiles: finishFiles || null,
-        desc: DEFAULT_DESC
+        desc: DEFAULT_DESC,
+        ...(details || {})
     };
 }
 
@@ -167,7 +168,24 @@ const BACKPLATE_EB_PREFIX_IDS = [
 const BACKPLATE_EB_SUFFIX_IDS = ['MH-1099', 'MH-1100', 'MH-1101'];
 
 window.DOOR_PRODUCTS = [
-    mhProduct('MH-1001', ['SB', 'CP', 'MAB', 'MBL'], 'SB'),
+    mhProduct('MH-1001', ['SB', 'CP', 'MAB', 'MBL'], 'SB', null, null, null, {
+        desc: '',
+        material: 'Brass',
+        specs: [
+            { label: 'Type', value: 'Lever On Round Rose' },
+            { label: 'Rose Size', value: '50mm dia. × 11mm Height' },
+            { label: 'Door Thickness', value: '35-54mm' }
+        ],
+        features: [
+            'Sprung Lever on Round Rose',
+            'Concealed fixing',
+            'Suitable for 35-54mm door thickness',
+            'Installation fixings included',
+            'Available in multiple finishes',
+            'Customised packaging',
+            'Made from premium quality brass.'
+        ]
+    }),
     mhProduct('MH-1002', ARCH_BRONZE_FINISHES, 'SB'),
     mhProduct('MH-1003', ['SB', 'PB', 'PC', 'SN', 'AB', 'MBL'], 'SB'),
     mhProduct('MH-1004', ['SB', 'MB', 'GM', 'MAB', 'UBZ'], 'SB'),

@@ -80,6 +80,9 @@
         .detail-code { color: var(--text-secondary); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; margin: 10px 0 18px; }
         .detail-name { font-size: 38px; font-weight: 600; letter-spacing: -0.02em; }
         .detail-desc { color: var(--text-secondary); font-size: 16px; margin: 16px 0 28px; max-width: 520px; }
+        .detail-features { margin: -12px 0 26px; padding-left: 18px; color: var(--text-secondary); font-size: 14px; line-height: 1.7; max-width: 520px; }
+        .detail-desc[hidden] + .detail-features { margin-top: 4px; }
+        .detail-features li::marker { color: var(--primary); }
 
         .selected-finish {
             display: inline-flex; align-items: baseline; gap: 10px;
@@ -198,6 +201,7 @@
                     <h1 class="detail-name" id="productName">Door Handle MH-1002</h1>
                     <p class="detail-code" id="productCode">MH-1002</p>
                     <p class="detail-desc" id="productDesc">Solid brass door hardware, precision-crafted and hand-finished for enduring quality.</p>
+                    <ul class="detail-features" id="productFeatures" hidden></ul>
 
                     <div class="selected-finish">Finish: <strong id="selectedFinishCode">SB</strong> <span id="selectedFinishName">Satin Brass</span></div>
 
@@ -206,10 +210,10 @@
                         <div class="finish-options" id="finishButtons"></div>
                     </div>
 
-                    <table class="spec-table">
+                    <table class="spec-table" id="specTable">
                         <tr><td>Category</td><td id="specCategory">Lever on Rose</td></tr>
-                        <tr><td>Material</td><td>Solid Brass</td></tr>
-                        <tr><td>Application</td><td>Doors</td></tr>
+                        <tr><td>Material</td><td id="specMaterial">Solid Brass</td></tr>
+                        <tr><td>Application</td><td id="specApplication">Doors</td></tr>
                         <tr><td>Available Finishes</td><td id="specFinishCount">6 (SB, PB, BN, MAB, ABZ, UBZ)</td></tr>
                         <tr><td>Product Code</td><td id="specCode">MH-1002</td></tr>
                     </table>
@@ -285,7 +289,44 @@
             document.getElementById('backCategoryBtn').textContent = '← Back to ' + category.name;
             document.getElementById('backCategoryBtn').href = categoryUrl;
             document.getElementById('productCode').textContent = product.code;
-            document.getElementById('productDesc').textContent = product.desc;
+            const descEl = document.getElementById('productDesc');
+            if (descEl) {
+                descEl.textContent = product.desc || '';
+                descEl.hidden = !product.desc;
+            }
+            const featuresList = document.getElementById('productFeatures');
+            if (featuresList) {
+                featuresList.textContent = '';
+                if (Array.isArray(product.features) && product.features.length) {
+                    product.features.forEach(item => {
+                        const li = document.createElement('li');
+                        li.textContent = item;
+                        featuresList.appendChild(li);
+                    });
+                    featuresList.hidden = false;
+                } else {
+                    featuresList.hidden = true;
+                }
+            }
+            const specMaterial = document.getElementById('specMaterial');
+            if (specMaterial) specMaterial.textContent = product.material || 'Solid Brass';
+            const specApplication = document.getElementById('specApplication');
+            if (specApplication) specApplication.textContent = product.application || (isCabinet ? 'Cabinets & Drawers' : 'Doors');
+            const specTable = document.getElementById('specTable');
+            if (specTable && Array.isArray(product.specs) && product.specs.length) {
+                const tbody = specTable.tBodies[0] || specTable;
+                const finishRow = document.getElementById('specFinishCount')?.closest('tr') || null;
+                product.specs.forEach(spec => {
+                    const tr = document.createElement('tr');
+                    const tdLabel = document.createElement('td');
+                    tdLabel.textContent = spec.label;
+                    const tdVal = document.createElement('td');
+                    tdVal.textContent = spec.value;
+                    tr.appendChild(tdLabel);
+                    tr.appendChild(tdVal);
+                    tbody.insertBefore(tr, finishRow);
+                });
+            }
             document.getElementById('specCode').textContent = product.code;
             document.getElementById('specFinishCount').textContent =
                 finishes.length + ' (' + finishes.join(', ') + ')';
