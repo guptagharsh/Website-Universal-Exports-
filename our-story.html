@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Story — UNIVERSAL EXPORTS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-base: hsl(0, 0%, 98%);
@@ -45,7 +45,7 @@
             z-index: 1000; padding: 0 5%; height: 90px;
             display: flex; justify-content: space-between; align-items: center;
         }
-        .logo { font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+        .logo { font-family: 'Cinzel', var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; color: var(--text-primary); line-height: 1.1; white-space: nowrap; }
         .nav-links { display: flex; gap: 32px; }
         .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-secondary); transition: color var(--duration-fast) var(--ease-standard); }
         .nav-links a:hover { color: var(--text-primary); }
@@ -282,6 +282,7 @@
         }
         @media (max-width: 640px) {
             .navbar { height: 72px; }
+            .logo { font-size: 18px; letter-spacing: 1.6px; }
             .story-hero { margin-top: 72px; padding: 48px 5% 36px; }
             .story-hero h1 { font-size: 32px; }
             .section-block { padding: 60px 5%; }

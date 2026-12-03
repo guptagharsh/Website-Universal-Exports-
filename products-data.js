@@ -253,45 +253,109 @@ const BACKPLATE_EB_PREFIX_IDS = [
 ];
 const BACKPLATE_EB_SUFFIX_IDS = ['MH-1099', 'MH-1100', 'MH-1101'];
 
+function roseDetails({
+    material = 'Brass',
+    type = 'Lever On Round Rose',
+    fixing = 'Concealed fixing',
+    roseSize = null,
+    roseType = null,
+    dimensions = null,
+    leverDiameter = null,
+    doorThickness = '35-54mm',
+    packaging = true,
+    materialNote = null,
+    extraFeatures = [],
+    includeSprung = true,
+    desc = ''
+} = {}) {
+    const specs = [{ label: 'Type', value: type }];
+    if (roseType) specs.push({ label: 'Rose Type', value: roseType });
+    if (roseSize) specs.push({ label: 'Rose Size', value: roseSize });
+    if (dimensions) specs.push({ label: 'Dimensions', value: dimensions });
+    if (leverDiameter) specs.push({ label: 'Lever Diameter', value: leverDiameter });
+    if (doorThickness) specs.push({ label: 'Door Thickness', value: doorThickness });
+
+    const features = [];
+    if (includeSprung) {
+        features.push(type === 'Lever On Square Rose' ? 'Sprung Lever on Square Rose' : 'Sprung Lever on Round Rose');
+    }
+    if (fixing) features.push(fixing);
+    if (doorThickness) features.push('Suitable for ' + doorThickness + ' door thickness');
+    features.push('Installation fixings included', 'Available in multiple finishes');
+    if (packaging) features.push('Customised packaging');
+    if (materialNote) features.push(materialNote);
+    features.push(...extraFeatures);
+
+    return { desc, material, specs, features };
+}
+
+const BRASS_ROUND_50X11 = roseDetails({
+    roseSize: '50mm dia. × 11mm Height',
+    materialNote: 'Made from premium quality brass.'
+});
+const BRASS_SQUARE_50X11 = roseDetails({
+    type: 'Lever On Square Rose',
+    roseSize: '50mm × 11mm Height',
+    materialNote: 'Made from premium quality brass.'
+});
+const BRASS_ROUND_50X6 = roseDetails({
+    roseSize: '50mm dia. × 6mm Height',
+    materialNote: 'Made from premium quality brass.'
+});
+const BRASS_SQUARE_50X6 = roseDetails({
+    type: 'Lever On Square Rose',
+    roseSize: '50mm × 6mm Height',
+    materialNote: 'Made from premium quality brass.'
+});
+const BRASS_FACE_FIXING = roseDetails({
+    fixing: 'Face fixing',
+    materialNote: 'Made from premium quality brass.'
+});
+const ZINC_PUSH_115X65 = roseDetails({
+    material: 'Zinc',
+    roseType: 'Push On Rose',
+    dimensions: '115mm × 65mm',
+    materialNote: 'Made from premium quality zinc.'
+});
+const ZINC_SCREW_ON = roseDetails({
+    material: 'Zinc',
+    roseType: 'Screw On Rose',
+    materialNote: 'Made from premium quality zinc.'
+});
+const ZINC_SCREW_ON_BASE = roseDetails({
+    material: 'Zinc',
+    roseType: 'Screw On Rose'
+});
+
 window.DOOR_PRODUCTS = [
-    mhProduct('MH-1001', ['SB', 'CP', 'MAB', 'MBL'], 'SB', null, null, null, {
-        desc: '',
-        material: 'Brass',
-        specs: [
-            { label: 'Type', value: 'Lever On Round Rose' },
-            { label: 'Rose Size', value: '50mm dia. × 11mm Height' },
-            { label: 'Door Thickness', value: '35-54mm' }
-        ],
-        features: [
-            'Sprung Lever on Round Rose',
-            'Concealed fixing',
-            'Suitable for 35-54mm door thickness',
-            'Installation fixings included',
-            'Available in multiple finishes',
-            'Customised packaging',
-            'Made from premium quality brass.'
-        ]
-    }),
-    mhProduct('MH-1002', ARCH_BRONZE_FINISHES, 'SB'),
-    mhProduct('MH-1003', ['SB', 'PB', 'PC', 'SN', 'AB', 'MBL'], 'SB'),
-    mhProduct('MH-1004', ['SB', 'MB', 'GM', 'MAB', 'UBZ'], 'SB'),
-    mhProduct('MH-1005', ARCH_BRONZE_FINISHES, 'SB'),
-    mhProduct('MH-1006', ['CP', 'MAB', 'MBL', 'RG-PVD'], 'CP'),
-    mhProduct('MH-1007', ['SB', 'SS', 'MAB', 'UBZ'], 'SB'),
-    mhProduct('MH-1008', ARCH_BRONZE_FINISHES, 'SB'),
-    mhProduct('MH-1009', ARCH_BRONZE_FINISHES, 'SB'),
-    mhProduct('MH-1010', ['SB', 'PB', 'BN', 'MB', 'MAB', 'ABZ', 'UBZ'], 'SB'),
-    mhProduct('MH-1011', ['SC', 'SB', 'PC', 'PB', 'DBZ', 'MBL'], 'SC'),
-    mhProduct('MH-1012', ['SN'], 'SN'),
-    mhProduct('MH-1013', ['PN', 'PC', 'PB', 'DBZ', 'MBL'], 'PN'),
-    mhProduct('MH-1015', ['SC', 'SN', 'PC', 'PB', 'DBZ', 'MBL'], 'SC'),
-    mhProduct('MH-1020', ['SB', 'PB', 'MB', 'MAB', 'ABZ', 'UBZ'], 'SB'),
-    mhProduct('MH-1022'),
-    mhProduct('MH-1023'),
-    mhProduct('MH-1024'),
-    mhProduct('MH-1025'),
-    mhProduct('MH-1026'),
-    mhProduct('MH-1027'),
+    mhProduct('MH-1001', ['SB', 'CP', 'MAB', 'MBL'], 'SB', null, null, null, BRASS_ROUND_50X11),
+    mhProduct('MH-1002', ARCH_BRONZE_FINISHES, 'SB', null, null, null, BRASS_ROUND_50X11),
+    mhProduct('MH-1003', ['SB', 'PB', 'PC', 'SN', 'AB', 'MBL'], 'SB', null, null, null, roseDetails({
+        leverDiameter: '19mm (Return to Door)',
+        materialNote: 'Made from premium quality brass.'
+    })),
+    mhProduct('MH-1004', ['SB', 'MB', 'GM', 'MAB', 'UBZ'], 'SB', null, null, null, BRASS_ROUND_50X11),
+    mhProduct('MH-1005', ARCH_BRONZE_FINISHES, 'SB', null, null, null, BRASS_ROUND_50X11),
+    mhProduct('MH-1006', ['CP', 'MAB', 'MBL', 'RG-PVD'], 'CP', null, null, null, BRASS_ROUND_50X11),
+    mhProduct('MH-1007', ['SB', 'SS', 'MAB', 'UBZ'], 'SB', null, null, null, BRASS_ROUND_50X11),
+    mhProduct('MH-1008', ARCH_BRONZE_FINISHES, 'SB', null, null, null, BRASS_ROUND_50X11),
+    mhProduct('MH-1009', ARCH_BRONZE_FINISHES, 'SB', null, null, null, BRASS_ROUND_50X11),
+    mhProduct('MH-1010', ['SB', 'PB', 'BN', 'MB', 'MAB', 'ABZ', 'UBZ'], 'SB', null, null, null, BRASS_SQUARE_50X11),
+    mhProduct('MH-1011', ['SC', 'SB', 'PC', 'PB', 'DBZ', 'MBL'], 'SC', null, null, null, BRASS_ROUND_50X6),
+    mhProduct('MH-1012', ['SN'], 'SN', null, null, null, BRASS_SQUARE_50X6),
+    mhProduct('MH-1013', ['PN', 'PC', 'PB', 'DBZ', 'MBL'], 'PN', null, null, null, BRASS_ROUND_50X6),
+    mhProduct('MH-1015', ['SC', 'SN', 'PC', 'PB', 'DBZ', 'MBL'], 'SC', null, null, null, BRASS_ROUND_50X6),
+    mhProduct('MH-1020', ['SB', 'PB', 'MB', 'MAB', 'ABZ', 'UBZ'], 'SB', null, null, null, BRASS_ROUND_50X11),
+    mhProduct('MH-1022', null, null, null, null, null, roseDetails({
+        fixing: 'Face fixing',
+        doorThickness: null,
+        materialNote: 'Made from premium quality brass.'
+    })),
+    mhProduct('MH-1023', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1024', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1025', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1026', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1027', null, null, null, null, null, BRASS_FACE_FIXING),
     mhProduct(
         'MH-1028',
         [
@@ -306,47 +370,76 @@ window.DOOR_PRODUCTS = [
             'PC-WHT': 'White/PC_WHT.jpg',
             'PB-WHT': 'White/PB-WHT.jpg',
             'BLK-WHT': 'White/BLK-WHT.jpg'
-        }
+        },
+        null,
+        null,
+        roseDetails({ fixing: 'Face fixing' })
     ),
-    mhProduct('MH-1029'),
-    mhProduct('MH-1030'),
-    mhProduct('MH-1031'),
-    mhProduct('MH-1032'),
-    mhProduct('MH-1033'),
-    mhProduct('MH-1034'),
-    mhProduct('MH-1035'),
-    mhProduct('MH-1037', STANDARD_ROSE_FINISHES, 'SC'),
-    mhProduct('MH-1038', ['AB'], 'AB'),
-    mhProduct('MH-1041', STANDARD_ROSE_FINISHES, 'SC'),
-    mhProduct('MH-1042', ['SC-CP', 'AB', 'MBL'], 'SC-CP'),
-    mhProduct('MH-1051', SEVEN_ROSE_FINISHES, 'SC'),
-    mhProduct('MH-1052', SEVEN_ROSE_FINISHES, 'SC'),
+    mhProduct('MH-1029', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1030', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1031', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1032', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1033', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1034', null, null, null, null, null, BRASS_FACE_FIXING),
+    mhProduct('MH-1035', null, null, null, null, null, roseDetails({
+        fixing: 'Face fixing',
+        packaging: false,
+        materialNote: 'Made from premium quality brass.'
+    })),
+    mhProduct('MH-1037', STANDARD_ROSE_FINISHES, 'SC', null, null, null, ZINC_PUSH_115X65),
+    mhProduct('MH-1038', ['AB'], 'AB', null, null, null, ZINC_PUSH_115X65),
+    mhProduct('MH-1041', STANDARD_ROSE_FINISHES, 'SC', null, null, null, roseDetails({
+        material: 'Zinc',
+        roseType: 'Push On Rose',
+        materialNote: 'Made from premium quality zinc.'
+    })),
+    mhProduct('MH-1042', ['SC-CP', 'AB', 'MBL'], 'SC-CP', null, null, null, roseDetails({
+        material: 'Zinc',
+        roseType: 'Push On Rose',
+        includeSprung: false,
+        packaging: false,
+        materialNote: 'Made from premium quality zinc.'
+    })),
+    mhProduct('MH-1051', SEVEN_ROSE_FINISHES, 'SC', null, null, null, ZINC_SCREW_ON),
+    mhProduct('MH-1052', SEVEN_ROSE_FINISHES, 'SC', null, null, null, ZINC_SCREW_ON),
     mhProduct('MH-1053', ['SC-CP', 'PN-SN', 'CP-MBL', 'MBL'], 'SC-CP', {
         'SC-CP': 'SC_CP.jpg',
         'PN-SN': 'PN_SN.jpg'
-    }),
+    }, null, null, ZINC_SCREW_ON_BASE),
     mhProduct('MH-1054', ['SC-CP', 'PN', 'PC', 'AB', 'MBL'], 'SC-CP', {
         'SC-CP': 'SCCP.jpg'
-    }),
-    mhProduct('MH-1055', SEVEN_ROSE_FINISHES, 'SC'),
+    }, null, null, ZINC_SCREW_ON),
+    mhProduct('MH-1055', SEVEN_ROSE_FINISHES, 'SC', null, null, null, ZINC_SCREW_ON),
     mhProduct('MH-1057', ['SC', 'SC-CP', 'PN-SN', 'PC', 'AB', 'MBL'], 'SC', {
         'SC-CP': 'SC_CP.jpg',
         'PN-SN': 'PN_SN.jpg'
-    }),
-    mhProduct('MH-1062', ['SC', 'PN', 'PC', 'AB', 'MBL'], 'SC'),
+    }, null, null, ZINC_SCREW_ON),
+    mhProduct('MH-1062', ['SC', 'PN', 'PC', 'AB', 'MBL'], 'SC', null, null, null, ZINC_SCREW_ON),
     mhProduct('MH-1068', ['SC-CP', 'AB', 'MBL'], 'SC-CP', {
         'SC-CP': 'SC_CP.jpg'
-    }),
+    }, null, null, ZINC_SCREW_ON_BASE),
     mhProduct('MH-1069', ['SC-CP', 'PN-SN'], 'SC-CP', {
         'SC-CP': 'SC_CP.jpg',
         'PN-SN': 'PN_SN.jpg'
+    }, null, null, {
+        desc: 'Zinc lever handle on screw-on round rose.',
+        material: 'Zinc',
+        specs: [
+            { label: 'Type', value: 'Lever On Round Rose' },
+            { label: 'Rose Type', value: 'Screw On Rose' }
+        ]
     }),
     mhProduct('MH-1071', ['SC-CP'], 'SC-CP', {
         'SC-CP': 'SC_CP.jpg'
-    }),
-    mhProduct('MH-1073', STANDARD_ROSE_FINISHES, 'SC'),
-    mhProduct('MH-1074', STANDARD_ROSE_FINISHES, 'SC'),
-    mhProduct('MH-1079', STANDARD_ROSE_FINISHES, 'SC'),
+    }, null, null, ZINC_SCREW_ON_BASE),
+    mhProduct('MH-1073', STANDARD_ROSE_FINISHES, 'SC', null, null, null, roseDetails({
+        material: 'Zinc & Zinc/Alu',
+        roseType: 'Screw On Rose',
+        materialNote: 'Made from premium quality zinc/aluminium.',
+        extraFeatures: ['Zinc/Aluminium handle option available']
+    })),
+    mhProduct('MH-1074', STANDARD_ROSE_FINISHES, 'SC', null, null, null, ZINC_SCREW_ON),
+    mhProduct('MH-1079', STANDARD_ROSE_FINISHES, 'SC', null, null, null, ZINC_SCREW_ON),
     ...BACKPLATE_STANDARD_IDS.map(id => backplateProduct(id)),
     ...BACKPLATE_EB_PREFIX_IDS.map(id => backplateProduct(id, BACKPLATE_EB_FINISHES)),
     backplateProduct('MH-1098', ['SC', 'PC', 'SB']),
