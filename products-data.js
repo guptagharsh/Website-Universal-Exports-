@@ -228,6 +228,103 @@ function mhProduct(id, finishes, defaultFinish, finishFiles, category, folder, d
     };
 }
 
+function backplateDetails({
+    variant,
+    material = 'Zinc',
+    size = null,
+    shaped = false,
+    multiFinish = true,
+    packaging = true,
+    materialNote = 'Made from premium quality zinc.',
+    zincAluOption = false
+}) {
+    const CONFIG = {
+        lock: {
+            type: 'Lever on Lock Backplate',
+            sprung: 'Sprung Lever on Lock Back Plate',
+            centreSpec: '57mm c/c',
+            centreFeature: '57mm centre'
+        },
+        euro: {
+            type: 'Lever on Euro Lock Backplate',
+            sprung: 'Sprung Lever on Euro Lock Back Plate',
+            centreSpec: '47.5mm c/c',
+            centreFeature: '47.50mm centre'
+        },
+        latch: {
+            type: 'Lever on Latch Backplate',
+            sprung: 'Sprung Lever on Latch Back Plate',
+            centreSpec: null,
+            centreFeature: null
+        },
+        bathroom: {
+            type: 'Lever on Bathroom Backplate',
+            sprung: 'Sprung Lever on Bathroom Back Plate',
+            centreSpec: '57mm c/c',
+            centreFeature: '57mm centre'
+        },
+        privacy: {
+            type: 'Lever on Privacy Backplate',
+            sprung: 'Sprung Lever on Bathroom Back Plate',
+            centreSpec: '36mm c/c',
+            centreFeature: '36mm centre'
+        }
+    }[variant];
+
+    const specs = [{ label: 'Type', value: CONFIG.type }];
+    if (shaped) specs.push({ label: 'Backplate Style', value: 'Shaped Backplate' });
+    if (size) specs.push({ label: 'Backplate Size', value: size });
+    if (CONFIG.centreSpec) specs.push({ label: 'Centres', value: CONFIG.centreSpec });
+    specs.push({ label: 'Door Thickness', value: '35-54mm' });
+
+    const features = [CONFIG.sprung, 'Face fixing'];
+    if (CONFIG.centreFeature) features.push(CONFIG.centreFeature);
+    features.push('Suitable for 35-54mm door thickness', 'Installation fixings included');
+    if (multiFinish) features.push('Available in multiple finishes');
+    if (packaging) features.push('Customised packaging');
+    if (materialNote) features.push(materialNote);
+    if (zincAluOption) features.push('Zinc/Aluminium handle option available');
+
+    return { desc: '', material, specs, features };
+}
+
+const BACKPLATE_DETAILS = {
+    'MH-1043': backplateDetails({ variant: 'lock', size: '170mm × 40mm' }),
+    'MH-1044': backplateDetails({ variant: 'euro' }),
+    'MH-1045': backplateDetails({ variant: 'latch', size: '170mm × 40mm' }),
+    'MH-1046': backplateDetails({ variant: 'bathroom', size: '170mm × 40mm' }),
+    'MH-1047': backplateDetails({ variant: 'lock', size: '170mm × 40mm' }),
+    'MH-1048': backplateDetails({ variant: 'euro', size: '170mm × 40mm' }),
+    'MH-1049': backplateDetails({ variant: 'latch', size: '170mm × 40mm' }),
+    'MH-1050': backplateDetails({ variant: 'bathroom', size: '170mm × 40mm' }),
+    'MH-1075': backplateDetails({ variant: 'lock' }),
+    'MH-1076': backplateDetails({ variant: 'euro' }),
+    'MH-1077': backplateDetails({ variant: 'latch' }),
+    'MH-1078': backplateDetails({ variant: 'bathroom' }),
+    'MH-1080': backplateDetails({ variant: 'lock' }),
+    'MH-1081': backplateDetails({ variant: 'euro' }),
+    'MH-1082': backplateDetails({ variant: 'latch' }),
+    'MH-1083': backplateDetails({ variant: 'bathroom' }),
+    'MH-1084': backplateDetails({ variant: 'lock', shaped: true, material: 'Zinc & Zinc/Alu', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1085': backplateDetails({ variant: 'euro', shaped: true, material: 'Zinc & Zinc/Alu', multiFinish: false, packaging: false, materialNote: null, zincAluOption: true }),
+    'MH-1086': backplateDetails({ variant: 'latch', shaped: true, material: 'Zinc & Zinc/Alu', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1087': backplateDetails({ variant: 'bathroom', shaped: true, material: 'Zinc & Zinc/Alu', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1088': backplateDetails({ variant: 'lock', material: 'Zinc & Zinc/Alu', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1089': backplateDetails({ variant: 'euro', material: 'Zinc & Zinc/Alu', multiFinish: false, packaging: false, materialNote: null, zincAluOption: true }),
+    'MH-1090': backplateDetails({ variant: 'latch', material: 'Zinc & Zinc/Alu', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1091': backplateDetails({ variant: 'bathroom', material: 'Zinc & Zinc/Alu', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1092': backplateDetails({ variant: 'privacy', material: 'Zinc & Zinc/Alu', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1093': backplateDetails({ variant: 'lock', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1094': backplateDetails({ variant: 'euro', multiFinish: false, packaging: false, materialNote: null, zincAluOption: true }),
+    'MH-1095': backplateDetails({ variant: 'latch', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1096': backplateDetails({ variant: 'bathroom', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1097': backplateDetails({ variant: 'lock', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1098': backplateDetails({ variant: 'euro', multiFinish: false, packaging: false, materialNote: null, zincAluOption: true }),
+    'MH-1099': backplateDetails({ variant: 'latch', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1100': backplateDetails({ variant: 'bathroom', multiFinish: false, materialNote: null, zincAluOption: true }),
+    'MH-1101': backplateDetails({ variant: 'privacy', multiFinish: false, materialNote: null, zincAluOption: true })
+};
+
 function backplateProduct(id, finishes) {
     return mhProduct(
         id,
@@ -235,7 +332,8 @@ function backplateProduct(id, finishes) {
         'SC',
         null,
         'lever-on-backplate',
-        'Lever on Backplate/' + id
+        'Lever on Backplate/' + id,
+        BACKPLATE_DETAILS[id] || null
     );
 }
 
