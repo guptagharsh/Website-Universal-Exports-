@@ -12,8 +12,13 @@ window.FINISH_NAMES = {
     MB: 'Matte Black',
     MBL: 'Matte Black',
     'PVD-MBL': 'PVD Matte Black',
+    'PVD-PB': 'PVD Polished Brass',
     'RG-PVD': 'Rose Gold PVD',
     AB: 'Antique Brass',
+    AN: 'Antique Nickel',
+    RAB: 'Raw Antique Brass',
+    ULB: 'Unlacquered Brass',
+    BL: 'Matte Black',
     ABZ: 'Antique Bronze',
     DBZ: 'Dark Bronze',
     MAB: 'Matt Antique Brass',
@@ -65,15 +70,15 @@ window.DOOR_SUBCATEGORIES = [
     },
     {
         id: 'mortice-knob',
-        name: 'Mortice Knob',
+        name: 'Mortice Knobs',
         description: 'Balanced solid brass mortice door knobs with smooth sprung rose mechanisms.',
-        image: null
+        image: 'Products/Mortice Knob/03_Mortice Knobs/MK-1001/PB.jpg'
     },
     {
         id: 'center-door-knob',
-        name: 'Center Door Knob',
+        name: 'Center Door Knobs',
         description: 'Statement center door knobs designed for grand entrance doors.',
-        image: null
+        image: 'Products/Center Door knob/04_Center Door knob/CDK-1001/PB.jpg'
     },
     {
         id: 'door-packs',
@@ -88,7 +93,7 @@ window.CABINET_SUBCATEGORIES = [
         id: 'cupboard-knobs',
         name: 'Cupboard Knobs',
         description: 'Architectural solid brass and metal knobs crafted for cabinets, drawers, and joinery.',
-        image: null
+        image: 'Products/Cupboard Knob/05_Cabinet Knob/CK-1001-32/SB.jpg'
     },
     {
         id: 'cupboard-handles',
@@ -116,7 +121,88 @@ window.CABINET_SUBCATEGORIES = [
     }
 ];
 
-window.CABINET_PRODUCTS = [];
+const CUPBOARD_DESC = 'Solid brass cupboard knob, precision-crafted and hand-finished for enduring quality.';
+const CK_NINE_FINISHES = ['SB', 'SC', 'PC', 'PN', 'SN', 'RAB', 'ULB', 'DBZ', 'BL'];
+const CK_CLASSIC_FINISHES = ['SB', 'SC', 'PB', 'PC', 'PN', 'SN', 'AB', 'BL'];
+const CK_RAB_EIGHT_FINISHES = ['SB', 'SC', 'PB', 'PC', 'PN', 'SN', 'RAB', 'BL'];
+const CK_SIX_FINISHES = ['SB', 'PC', 'PN', 'SN', 'RAB', 'BL'];
+
+function catalogProduct(id, finishes, defaultFinish, category, folder, namePrefix, desc) {
+    return {
+        id,
+        category,
+        name: namePrefix + ' ' + id,
+        code: id,
+        folder,
+        ext: '.jpg',
+        finishes,
+        defaultFinish: defaultFinish || finishes[0],
+        finishFiles: null,
+        desc
+    };
+}
+
+function cupboardKnob(id, finishes, defaultFinish) {
+    return catalogProduct(
+        id,
+        finishes,
+        defaultFinish || 'SB',
+        'cupboard-knobs',
+        'Cupboard Knob/05_Cabinet Knob/' + id,
+        'Cupboard Knob',
+        CUPBOARD_DESC
+    );
+}
+
+window.CABINET_PRODUCTS = [
+    cupboardKnob('CK-1001-32', CK_NINE_FINISHES),
+    cupboardKnob('CK-1001-38', CK_NINE_FINISHES),
+    cupboardKnob('CK-1002-32', CK_NINE_FINISHES),
+    cupboardKnob('CK-1002-38', CK_NINE_FINISHES),
+    cupboardKnob('CK-1003-29', CK_CLASSIC_FINISHES),
+    cupboardKnob('CK-1003-35', CK_CLASSIC_FINISHES),
+    cupboardKnob('CK-1004-30', CK_CLASSIC_FINISHES),
+    cupboardKnob('CK-1004-35', CK_CLASSIC_FINISHES),
+    cupboardKnob('CK-1005-33', CK_SIX_FINISHES),
+    cupboardKnob('CK-1005-40', CK_SIX_FINISHES),
+    cupboardKnob('CK-1009-32', CK_CLASSIC_FINISHES),
+    cupboardKnob('CK-1009-38', CK_CLASSIC_FINISHES),
+    cupboardKnob('CK-1010-32', CK_RAB_EIGHT_FINISHES),
+    cupboardKnob('CK-1010-38', CK_RAB_EIGHT_FINISHES),
+    cupboardKnob('CK-1011', CK_SIX_FINISHES),
+    cupboardKnob('CK-1012', CK_SIX_FINISHES),
+    cupboardKnob('CK-1024', CK_RAB_EIGHT_FINISHES),
+    cupboardKnob('CK-1025', ['PB', 'PC', 'PN', 'RAB', 'BL'], 'PB'),
+    cupboardKnob('CK-1026', CK_RAB_EIGHT_FINISHES)
+];
+
+const MORTICE_DESC = 'Solid brass mortice door knob, precision-crafted and hand-finished for enduring quality.';
+const CENTER_DOOR_DESC = 'Solid brass center door knob, precision-crafted and hand-finished for enduring quality.';
+const MK_AN_FINISHES = ['SC', 'PB', 'PC', 'PN', 'SN', 'AN'];
+
+function morticeKnob(id, finishes, defaultFinish) {
+    return catalogProduct(
+        id,
+        finishes,
+        defaultFinish || 'SC',
+        'mortice-knob',
+        'Mortice Knob/03_Mortice Knobs/' + id,
+        'Mortice Knob',
+        MORTICE_DESC
+    );
+}
+
+function centerDoorKnob(id, finishes, defaultFinish) {
+    return catalogProduct(
+        id,
+        finishes,
+        defaultFinish || 'PB',
+        'center-door-knob',
+        'Center Door knob/04_Center Door knob/' + id,
+        'Center Door Knob',
+        CENTER_DOOR_DESC
+    );
+}
 
 const DEFAULT_DESC = 'Solid brass door hardware, precision-crafted and hand-finished for enduring quality.';
 const CLASSIC_FINISHES = ['SC', 'SB', 'PN', 'PC', 'PB', 'PVD-MBL'];
@@ -264,7 +350,16 @@ window.DOOR_PRODUCTS = [
     ...BACKPLATE_STANDARD_IDS.map(id => backplateProduct(id)),
     ...BACKPLATE_EB_PREFIX_IDS.map(id => backplateProduct(id, BACKPLATE_EB_FINISHES)),
     backplateProduct('MH-1098', ['SC', 'PC', 'SB']),
-    ...BACKPLATE_EB_SUFFIX_IDS.map(id => backplateProduct(id, BACKPLATE_EB_FINISHES))
+    ...BACKPLATE_EB_SUFFIX_IDS.map(id => backplateProduct(id, BACKPLATE_EB_FINISHES)),
+    morticeKnob('MK-1001', ['SC', 'PB', 'PC', 'SN', 'AB', 'MBL']),
+    morticeKnob('MK-1002', ['PB', 'PC', 'PN', 'MBL'], 'PB'),
+    morticeKnob('MK-1003', ['SC', 'SB', 'PB', 'PC', 'PN', 'PVD-PB']),
+    morticeKnob('MK-1004', MK_AN_FINISHES),
+    morticeKnob('MK-1005', MK_AN_FINISHES),
+    morticeKnob('MK-1006', MK_AN_FINISHES),
+    morticeKnob('MK-1007', MK_AN_FINISHES),
+    morticeKnob('MK-1008', MK_AN_FINISHES),
+    centerDoorKnob('CDK-1001', ['PB', 'SC', 'PC', 'AB', 'MBL', 'PVD-PB'])
 ];
 
 /**

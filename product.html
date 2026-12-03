@@ -281,6 +281,22 @@
                 sectionCrumb.textContent = sectionTitle;
                 sectionCrumb.href = sectionUrl;
             }
+            if (isCabinet) {
+                const doorNav = document.querySelector('.nav-links a[href="door-hardware.html"]');
+                const cabNav = document.querySelector('.nav-links a[href="cabinet-hardware.html"]');
+                if (doorNav) doorNav.classList.remove('active');
+                if (cabNav) cabNav.classList.add('active');
+                const footerInner = document.querySelector('.footer-inner');
+                if (footerInner) {
+                    const labelDiv = footerInner.children[0];
+                    const backAnchor = footerInner.querySelector('a');
+                    if (labelDiv) labelDiv.textContent = 'Universal Exports — Cabinet Hardware';
+                    if (backAnchor) {
+                        backAnchor.href = 'cabinet-hardware.html';
+                        backAnchor.textContent = '← Back to Cabinet Hardware';
+                    }
+                }
+            }
             document.getElementById('productName').textContent = product.name;
             document.getElementById('crumbName').textContent = product.name;
             document.getElementById('crumbCategory').textContent = category.name;
