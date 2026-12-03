@@ -403,25 +403,28 @@
 
         .main-cat-card {
             position: relative;
-            height: 500px;
-            overflow: hidden;
             display: flex;
-            align-items: center;
-            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
             text-decoration: none;
-            background: #eee;
+            background: var(--bg-surface);
             border-radius: 16px;
             box-shadow: var(--shadow-sm);
             border: 1px solid var(--border-color);
         }
 
+        .main-cat-image {
+            width: 100%;
+            height: 440px;
+            overflow: hidden;
+            background: #eee;
+        }
+
         .main-cat-card img {
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
             transition: transform 0.8s ease;
         }
 
@@ -429,33 +432,19 @@
             transform: scale(1.05);
         }
 
-        .main-cat-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.3);
-            transition: background 0.3s;
-            z-index: 1;
-        }
-        
-        .main-cat-card:hover .main-cat-overlay {
-            background: rgba(0, 0, 0, 0.6);
-        }
-
         .main-cat-content {
-            position: relative;
-            z-index: 2;
-            color: #fff;
+            padding: 22px 20px;
             text-align: center;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
         }
 
         .main-cat-content h3 {
             font-family: var(--font-serif);
-            font-size: 36px;
-            font-weight: 500;
-            letter-spacing: 2px;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
             margin: 0;
         }
 
@@ -739,8 +728,12 @@
                 grid-template-columns: 1fr;
             }
             
-            .main-cat-card {
-                height: 350px;
+            .main-cat-image {
+                height: 320px;
+            }
+
+            .main-cat-content h3 {
+                font-size: 20px;
             }
             
             .footer-grid {
@@ -828,25 +821,28 @@
     <!-- Main Categories -->
     <section class="main-categories">
         <div class="cat-container">
-<a href="door-hardware.html" class="main-cat-card">
-                <img src="https://imgs.search.brave.com/nk2aUscst3Hqodhr0byoLHQgrCLn07jCtdRBBzOPouE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9idWls/ZGluZ2FuZGludGVy/aW9ycy5jb20vd3At/Y29udGVudC91cGxv/YWRzLzIwMjQvMDUv/T1pPTkUtSEFORExF/LVdfTy1MT0NLLndl/YnA" alt="Door Hardware" onerror="this.onerror=null;this.src='Products/MH-1002/SB.jpg';">
-                <div class="main-cat-overlay"></div>
+            <a href="door-hardware.html" class="main-cat-card">
+                <div class="main-cat-image">
+                    <img src="Door Hardware.png" alt="Door Hardware">
+                </div>
                 <div class="main-cat-content">
                     <h3>Door Hardware</h3>
                 </div>
             </a>
             
             <a href="cabinet-hardware.html" class="main-cat-card">
-                <img src="https://imgs.search.brave.com/DipkSvzJ6IC1kBb_ShFOjgQInepTO7_JJYRhv97uaMw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hYnZp/bi5pbi9jZG4vc2hv/cC9maWxlcy9NXzAy/LmpwZz92PTE3NTM4/MDcwMDImd2lkdGg9/NTMz" alt="Cabinet Hardware">
-                <div class="main-cat-overlay"></div>
+                <div class="main-cat-image">
+                    <img src="Cabinet Hardware.png" alt="Cabinet Hardware">
+                </div>
                 <div class="main-cat-content">
                     <h3>Cabinet Hardware</h3>
                 </div>
             </a>
             
             <a href="#" class="main-cat-card">
-                <img src="https://www.suffolklatchcompany.com/cdn/shop/products/HalfMoonOvalDoorStop_d8d753e8-2331-483d-8bb6-1e6ffdc6e837_600x600.jpg?v=1741252035" alt="General Hardware">
-                <div class="main-cat-overlay"></div>
+                <div class="main-cat-image">
+                    <img src="General Hardware.png" alt="General Hardware">
+                </div>
                 <div class="main-cat-content">
                     <h3>General Hardware</h3>
                 </div>
