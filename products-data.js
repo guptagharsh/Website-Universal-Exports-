@@ -17,6 +17,7 @@ window.FINISH_NAMES = {
     AB: 'Antique Brass',
     AN: 'Antique Nickel',
     RAB: 'Raw Antique Brass',
+    UAB: 'Unlacquered Antique Brass',
     ULB: 'Unlacquered Brass',
     BL: 'Matte Black',
     ABZ: 'Antique Bronze',
@@ -105,7 +106,7 @@ window.CABINET_SUBCATEGORIES = [
         id: 'cupboard-pulls',
         name: 'Cupboard Pulls',
         description: 'Sleek bar pulls, flush pulls, and edge pulls designed for kitchens and wardrobes.',
-        image: null
+        image: 'Products/Cupboard Pulls/CP-1001/SB.jpg'
     },
     {
         id: 'backplates',
@@ -122,10 +123,12 @@ window.CABINET_SUBCATEGORIES = [
 ];
 
 const CUPBOARD_DESC = 'Solid brass cupboard knob, precision-crafted and hand-finished for enduring quality.';
+const CUPBOARD_PULL_DESC = 'Solid brass cupboard pull, precision-crafted and hand-finished for enduring quality.';
 const CK_NINE_FINISHES = ['SB', 'SC', 'PC', 'PN', 'SN', 'RAB', 'ULB', 'DBZ', 'BL'];
 const CK_CLASSIC_FINISHES = ['SB', 'SC', 'PB', 'PC', 'PN', 'SN', 'AB', 'BL'];
 const CK_RAB_EIGHT_FINISHES = ['SB', 'SC', 'PB', 'PC', 'PN', 'SN', 'RAB', 'BL'];
 const CK_SIX_FINISHES = ['SB', 'PC', 'PN', 'SN', 'RAB', 'BL'];
+const CP_TEN_FINISHES = ['SB', 'SC', 'PB', 'PC', 'PN', 'SN', 'RAB', 'UAB', 'DBZ', 'BL'];
 
 function catalogProduct(id, finishes, defaultFinish, category, folder, namePrefix, desc) {
     return {
@@ -154,26 +157,69 @@ function cupboardKnob(id, finishes, defaultFinish) {
     );
 }
 
+function cupboardPull(id, finishes, defaultFinish, details) {
+    return {
+        ...catalogProduct(
+            id,
+            finishes,
+            defaultFinish || 'SB',
+            'cupboard-pulls',
+            'Cupboard Pulls/' + id,
+            'Cupboard Pull',
+            CUPBOARD_PULL_DESC
+        ),
+        ...(details || {})
+    };
+}
+
 window.CABINET_PRODUCTS = [
-    cupboardKnob('CK-1001-32', CK_NINE_FINISHES),
-    cupboardKnob('CK-1001-38', CK_NINE_FINISHES),
-    cupboardKnob('CK-1002-32', CK_NINE_FINISHES),
-    cupboardKnob('CK-1002-38', CK_NINE_FINISHES),
-    cupboardKnob('CK-1003-29', CK_CLASSIC_FINISHES),
-    cupboardKnob('CK-1003-35', CK_CLASSIC_FINISHES),
-    cupboardKnob('CK-1004-30', CK_CLASSIC_FINISHES),
-    cupboardKnob('CK-1004-35', CK_CLASSIC_FINISHES),
-    cupboardKnob('CK-1005-33', CK_SIX_FINISHES),
-    cupboardKnob('CK-1005-40', CK_SIX_FINISHES),
-    cupboardKnob('CK-1009-32', CK_CLASSIC_FINISHES),
-    cupboardKnob('CK-1009-38', CK_CLASSIC_FINISHES),
-    cupboardKnob('CK-1010-32', CK_RAB_EIGHT_FINISHES),
-    cupboardKnob('CK-1010-38', CK_RAB_EIGHT_FINISHES),
-    cupboardKnob('CK-1011', CK_SIX_FINISHES),
-    cupboardKnob('CK-1012', CK_SIX_FINISHES),
-    cupboardKnob('CK-1024', CK_RAB_EIGHT_FINISHES),
+    cupboardKnob('CK-1001-32', CK_NINE_FINISHES, 'SB'),
+    cupboardKnob('CK-1001-38', CK_NINE_FINISHES, 'SB'),
+    cupboardKnob('CK-1002-32', CK_NINE_FINISHES, 'DBZ'),
+    cupboardKnob('CK-1002-38', CK_NINE_FINISHES, 'DBZ'),
+    cupboardKnob('CK-1003-29', CK_CLASSIC_FINISHES, 'PC'),
+    cupboardKnob('CK-1003-35', CK_CLASSIC_FINISHES, 'PC'),
+    cupboardKnob('CK-1004-30', CK_CLASSIC_FINISHES, 'AB'),
+    cupboardKnob('CK-1004-35', CK_CLASSIC_FINISHES, 'AB'),
+    cupboardKnob('CK-1005-33', CK_SIX_FINISHES, 'BL'),
+    cupboardKnob('CK-1005-40', CK_SIX_FINISHES, 'BL'),
+    cupboardKnob('CK-1009-32', CK_CLASSIC_FINISHES, 'SN'),
+    cupboardKnob('CK-1009-38', CK_CLASSIC_FINISHES, 'SN'),
+    cupboardKnob('CK-1010-32', CK_RAB_EIGHT_FINISHES, 'RAB'),
+    cupboardKnob('CK-1010-38', CK_RAB_EIGHT_FINISHES, 'RAB'),
+    cupboardKnob('CK-1011', CK_SIX_FINISHES, 'PN'),
+    cupboardKnob('CK-1012', CK_SIX_FINISHES, 'SB'),
+    cupboardKnob('CK-1024', CK_RAB_EIGHT_FINISHES, 'SC'),
     cupboardKnob('CK-1025', ['PB', 'PC', 'PN', 'RAB', 'BL'], 'PB'),
-    cupboardKnob('CK-1026', CK_RAB_EIGHT_FINISHES)
+    cupboardKnob('CK-1026', CK_RAB_EIGHT_FINISHES, 'BL'),
+    cupboardPull('CP-1001', CP_TEN_FINISHES, 'SB', {
+        material: 'Solid Brass',
+        specs: [
+            { label: 'Style', value: 'Ridged Cup Pull' },
+            { label: 'Centres', value: '76mm c/c' }
+        ]
+    }),
+    cupboardPull('CP-1002', CK_RAB_EIGHT_FINISHES, 'BL', {
+        material: 'Solid Brass',
+        specs: [
+            { label: 'Style', value: 'Hammered Ridged Cup Pull' },
+            { label: 'Centres', value: '76mm c/c' }
+        ]
+    }),
+    cupboardPull('CP-1003', CP_TEN_FINISHES, 'PC', {
+        material: 'Solid Brass',
+        specs: [
+            { label: 'Style', value: 'Cup Pull' },
+            { label: 'Centres', value: '57mm c/c' }
+        ]
+    }),
+    cupboardPull('CP-1004', CP_TEN_FINISHES, 'UAB', {
+        material: 'Solid Brass',
+        specs: [
+            { label: 'Style', value: 'Cup Pull' },
+            { label: 'Overall Length', value: '97mm' }
+        ]
+    })
 ];
 
 const MORTICE_DESC = 'Solid brass mortice door knob, precision-crafted and hand-finished for enduring quality.';
