@@ -148,6 +148,7 @@
             <a href="our-story.html">Our Story</a>
             <a href="door-hardware.html" class="active">Door Hardware</a>
             <a href="cabinet-hardware.html">Cabinet Hardware</a>
+            <a href="general-hardware.html">General Hardware</a>
             <a href="solutions.html">Solutions</a>
             <a href="#">Support</a>
         </nav>
@@ -174,6 +175,7 @@
             <a href="our-story.html">Our Story</a>
             <a href="door-hardware.html">Door Hardware</a>
             <a href="cabinet-hardware.html">Cabinet Hardware</a>
+            <a href="general-hardware.html">General Hardware</a>
             <a href="solutions.html">Solutions</a>
             <a href="#">Support</a>
         </nav>
@@ -245,11 +247,30 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const FINISH_NAMES = window.FINISH_NAMES || {};
-            const DOOR_PRODUCTS = window.DOOR_PRODUCTS || [];
-            const CABINET_PRODUCTS = window.CABINET_PRODUCTS || [];
-            const PRODUCTS = [...DOOR_PRODUCTS, ...CABINET_PRODUCTS];
-            const DOOR_SUBS = window.DOOR_SUBCATEGORIES || [];
-            const CABINET_SUBS = window.CABINET_SUBCATEGORIES || [];
+            const SECTIONS = [
+                {
+                    title: 'Door Hardware',
+                    pageFile: 'door-hardware.html',
+                    defaultApplication: 'Doors',
+                    subcategories: window.DOOR_SUBCATEGORIES || [],
+                    products: window.DOOR_PRODUCTS || []
+                },
+                {
+                    title: 'Cabinet Hardware',
+                    pageFile: 'cabinet-hardware.html',
+                    defaultApplication: 'Cabinets & Drawers',
+                    subcategories: window.CABINET_SUBCATEGORIES || [],
+                    products: window.CABINET_PRODUCTS || []
+                },
+                {
+                    title: 'General Hardware',
+                    pageFile: 'general-hardware.html',
+                    defaultApplication: 'Doors, Walls & Joinery',
+                    subcategories: window.GENERAL_SUBCATEGORIES || [],
+                    products: window.GENERAL_PRODUCTS || []
+                }
+            ];
+            const PRODUCTS = SECTIONS.flatMap(s => s.products);
             if (!PRODUCTS.length) return;
 
             const params = new URLSearchParams(window.location.search);
@@ -258,10 +279,10 @@
             if (currentIndex === -1) currentIndex = 0;
 
             const product = PRODUCTS[currentIndex];
-            const isCabinet = CABINET_SUBS.some(c => c.id === product.category);
-            const sectionTitle = isCabinet ? 'Cabinet Hardware' : 'Door Hardware';
-            const sectionUrl = isCabinet ? 'cabinet-hardware.html' : 'door-hardware.html';
-            const SUBCATEGORIES = isCabinet ? CABINET_SUBS : DOOR_SUBS;
+            const activeSection = SECTIONS.find(s => s.subcategories.some(c => c.id === product.category)) || SECTIONS[0];
+            const sectionTitle = activeSection.title;
+            const sectionUrl = activeSection.pageFile;
+            const SUBCATEGORIES = activeSection.subcategories;
             const category = SUBCATEGORIES.find(c => c.id === product.category) || {
                 id: product.category || 'lever-on-rose',
                 name: 'Lever on Rose'
@@ -282,19 +303,19 @@
                 sectionCrumb.textContent = sectionTitle;
                 sectionCrumb.href = sectionUrl;
             }
-            if (isCabinet) {
-                const doorNav = document.querySelector('.nav-links a[href="door-hardware.html"]');
-                const cabNav = document.querySelector('.nav-links a[href="cabinet-hardware.html"]');
-                if (doorNav) doorNav.classList.remove('active');
-                if (cabNav) cabNav.classList.add('active');
+            if (sectionUrl !== 'door-hardware.html') {
+                SECTIONS.forEach(s => {
+                    const navLink = document.querySelector('.nav-links a[href="' + s.pageFile + '"]');
+                    if (navLink) navLink.classList.toggle('active', s.pageFile === sectionUrl);
+                });
                 const footerInner = document.querySelector('.footer-inner');
                 if (footerInner) {
                     const labelDiv = footerInner.children[0];
                     const backAnchor = footerInner.querySelector('a');
-                    if (labelDiv) labelDiv.textContent = 'Universal Exports — Cabinet Hardware';
+                    if (labelDiv) labelDiv.textContent = 'Universal Exports — ' + sectionTitle;
                     if (backAnchor) {
-                        backAnchor.href = 'cabinet-hardware.html';
-                        backAnchor.textContent = '← Back to Cabinet Hardware';
+                        backAnchor.href = sectionUrl;
+                        backAnchor.textContent = '← Back to ' + sectionTitle;
                     }
                 }
             }
@@ -328,7 +349,7 @@
             const specMaterial = document.getElementById('specMaterial');
             if (specMaterial) specMaterial.textContent = product.material || 'Solid Brass';
             const specApplication = document.getElementById('specApplication');
-            if (specApplication) specApplication.textContent = product.application || (isCabinet ? 'Cabinets & Drawers' : 'Doors');
+            if (specApplication) specApplication.textContent = product.application || activeSection.defaultApplication;
             const specTable = document.getElementById('specTable');
             if (specTable && Array.isArray(product.specs) && product.specs.length) {
                 const tbody = specTable.tBodies[0] || specTable;

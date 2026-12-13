@@ -1,10 +1,9 @@
 /**
- * Shared category & product grid renderer for door-hardware.html and cabinet-hardware.html.
- * Expects window.CATALOG_SECTION to be 'door' or 'cabinet'.
+ * Shared category & product grid renderer for door-hardware.html, cabinet-hardware.html, and general-hardware.html.
+ * Expects window.CATALOG_SECTION to be 'door', 'cabinet', or 'general'.
  */
 document.addEventListener('DOMContentLoaded', () => {
-    const sectionKey = window.CATALOG_SECTION === 'cabinet' ? 'cabinet' : 'door';
-    const CONFIG = {
+    const SECTIONS = {
         door: {
             title: 'Door Hardware',
             pageFile: 'door-hardware.html',
@@ -20,8 +19,17 @@ document.addEventListener('DOMContentLoaded', () => {
             subcategories: window.CABINET_SUBCATEGORIES || [],
             products: window.CABINET_PRODUCTS || [],
             noun: 'cabinet hardware'
+        },
+        general: {
+            title: 'General Hardware',
+            pageFile: 'general-hardware.html',
+            collectionLabel: 'General Hardware Collection',
+            subcategories: window.GENERAL_SUBCATEGORIES || [],
+            products: window.GENERAL_PRODUCTS || [],
+            noun: 'general hardware'
         }
-    }[sectionKey];
+    };
+    const CONFIG = SECTIONS[window.CATALOG_SECTION] || SECTIONS.door;
 
     const grid = document.getElementById('productsGrid');
     const emptyStateContainer = document.getElementById('emptyStateContainer');
@@ -193,7 +201,8 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         document.title = CONFIG.title + ' — Universal Exports';
         heroTitle.textContent = CONFIG.title;
-        subtitle.textContent = 'Explore our ' + CONFIG.subcategories.length + ' architectural ' + CONFIG.noun + ' collections.';
+        const count = CONFIG.subcategories.length;
+        subtitle.textContent = 'Explore our ' + count + ' architectural ' + CONFIG.noun + (count === 1 ? ' collection.' : ' collections.');
         setBreadcrumb([
             { text: 'Home', href: 'index.html' },
             { text: CONFIG.title }

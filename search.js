@@ -171,8 +171,11 @@
                 align-items: center;
                 justify-content: center;
             }
-            @media (max-width: 1140px) and (min-width: 993px) {
-                .nav-links { gap: 20px !important; }
+            .nav-links a {
+                white-space: nowrap;
+            }
+            @media (max-width: 1280px) and (min-width: 993px) {
+                .nav-links { gap: 18px !important; }
                 .nav-search-box { width: 195px; }
             }
             @media (max-width: 992px) {
@@ -209,8 +212,16 @@
     }
 
     function searchCatalog(rawQuery) {
-        const products = [...(window.DOOR_PRODUCTS || []), ...(window.CABINET_PRODUCTS || [])];
-        const subcategories = [...(window.DOOR_SUBCATEGORIES || []), ...(window.CABINET_SUBCATEGORIES || [])];
+        const products = [
+            ...(window.DOOR_PRODUCTS || []),
+            ...(window.CABINET_PRODUCTS || []),
+            ...(window.GENERAL_PRODUCTS || [])
+        ];
+        const subcategories = [
+            ...(window.DOOR_SUBCATEGORIES || []),
+            ...(window.CABINET_SUBCATEGORIES || []),
+            ...(window.GENERAL_SUBCATEGORIES || [])
+        ];
         const finishNames = window.FINISH_NAMES || {};
 
         const q = rawQuery.trim().toLowerCase();

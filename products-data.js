@@ -1,5 +1,5 @@
 /**
- * Shared Door Hardware catalog data used by door-hardware.html, product.html, and search.js.
+ * Shared catalog data used by door-hardware.html, cabinet-hardware.html, general-hardware.html, product.html, and search.js.
  */
 window.FINISH_NAMES = {
     SC: 'Satin Chrome',
@@ -20,6 +20,7 @@ window.FINISH_NAMES = {
     UAB: 'Unlacquered Antique Brass',
     ULB: 'Unlacquered Brass',
     BL: 'Matte Black',
+    VI: 'Vintage Iron',
     ABZ: 'Antique Bronze',
     DBZ: 'Dark Bronze',
     MAB: 'Matt Antique Brass',
@@ -120,6 +121,57 @@ window.CABINET_SUBCATEGORIES = [
         description: 'Matching catches, latches, bolts, and finishing accessories for fine cabinetry.',
         image: null
     }
+];
+
+window.GENERAL_SUBCATEGORIES = [
+    {
+        id: 'cabin-hooks',
+        name: 'Cabin Hooks',
+        description: 'Traditional solid brass and vintage iron hat, coat, robe, and cabin hooks.',
+        image: 'Products/Cabin Hooks/Cabin Hooks/HK-1001/SB.jpg'
+    }
+];
+
+const CABIN_HOOK_DESC = 'Solid brass and vintage iron architectural hook, precision-crafted and hand-finished for enduring quality.';
+const HK_TEN_FINISHES = ['SB', 'SC', 'PB', 'PC', 'PN', 'SN', 'RAB', 'DBZ', 'BL', 'VI'];
+
+function cabinHook(id, finishes, defaultFinish, details) {
+    return {
+        ...catalogProduct(
+            id,
+            finishes || HK_TEN_FINISHES,
+            defaultFinish || 'SB',
+            'cabin-hooks',
+            'Cabin Hooks/Cabin Hooks/' + id,
+            'Cabin Hook',
+            CABIN_HOOK_DESC
+        ),
+        ...(details || {})
+    };
+}
+
+window.GENERAL_PRODUCTS = [
+    cabinHook('HK-1001', HK_TEN_FINISHES, 'SB', {
+        material: 'Solid Brass / Mild Steel (VI)',
+        application: 'Doors, Walls & Joinery',
+        specs: [
+            { label: 'Style', value: 'Traditional Victorian Hat & Coat Hook' }
+        ]
+    }),
+    cabinHook('HK-1002', HK_TEN_FINISHES, 'DBZ', {
+        material: 'Solid Brass / Mild Steel (VI)',
+        application: 'Doors, Walls & Joinery',
+        specs: [
+            { label: 'Style', value: 'Victorian Double Robe Hook' }
+        ]
+    }),
+    cabinHook('HK-1003', HK_TEN_FINISHES, 'RAB', {
+        material: 'Solid Brass / Mild Steel (VI)',
+        application: 'Doors, Walls & Joinery',
+        specs: [
+            { label: 'Style', value: 'Victorian Single Robe Hook' }
+        ]
+    })
 ];
 
 const CUPBOARD_DESC = 'Solid brass cupboard knob, precision-crafted and hand-finished for enduring quality.';
