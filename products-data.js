@@ -129,11 +129,20 @@ window.GENERAL_SUBCATEGORIES = [
         name: 'Cabin Hooks',
         description: 'Traditional solid brass and vintage iron hat, coat, robe, and cabin hooks.',
         image: 'Products/Cabin Hooks/Cabin Hooks/HK-1001/SB.jpg'
+    },
+    {
+        id: 'escutcheons',
+        name: 'Escutcheons',
+        description: 'Architectural euro profile, standard keyhole, oval cylinder, and cylinder ring escutcheons.',
+        image: 'Products/Escutcheons/Escutcheons/ESC-1001/SB.jpg'
     }
 ];
 
 const CABIN_HOOK_DESC = 'Solid brass and vintage iron architectural hook, precision-crafted and hand-finished for enduring quality.';
+const ESCUTCHEON_DESC = 'Architectural keyhole and cylinder escutcheon, precision-crafted and hand-finished for enduring quality.';
 const HK_TEN_FINISHES = ['SB', 'SC', 'PB', 'PC', 'PN', 'SN', 'RAB', 'DBZ', 'BL', 'VI'];
+const ESC_NINE_FINISHES = ['SB', 'SC', 'PB', 'PC', 'PN', 'SN', 'RAB', 'DBZ', 'BL'];
+const ESC_SIX_FINISHES = ['SB', 'SC', 'PB', 'PC', 'PN', 'BL'];
 
 function cabinHook(id, finishes, defaultFinish, details) {
     return {
@@ -148,6 +157,38 @@ function cabinHook(id, finishes, defaultFinish, details) {
         ),
         ...(details || {})
     };
+}
+
+function escutcheon(id, finishes, defaultFinish, folder, details) {
+    return {
+        ...catalogProduct(
+            id,
+            finishes,
+            defaultFinish || 'SB',
+            'escutcheons',
+            'Escutcheons/Escutcheons/' + (folder || id),
+            'Escutcheon',
+            ESCUTCHEON_DESC
+        ),
+        application: 'Doors & Locks',
+        ...(details || {})
+    };
+}
+
+function escutcheonSeries(baseId, sizes, style, defaultFinishes, material) {
+    return sizes.map((size, index) => escutcheon(
+        baseId + '-' + size,
+        ESC_SIX_FINISHES,
+        defaultFinishes[index % defaultFinishes.length],
+        baseId + '/' + size + 'MM',
+        {
+            material: material || 'Solid Brass',
+            specs: [
+                { label: 'Style', value: style },
+                { label: 'Depth / Size', value: size + 'mm' }
+            ]
+        }
+    ));
 }
 
 window.GENERAL_PRODUCTS = [
@@ -171,7 +212,48 @@ window.GENERAL_PRODUCTS = [
         specs: [
             { label: 'Style', value: 'Victorian Single Robe Hook' }
         ]
-    })
+    }),
+    escutcheon('ESC-1001', ESC_NINE_FINISHES, 'SB', null, {
+        material: 'Solid Brass',
+        specs: [{ label: 'Style', value: 'Round Euro Profile Escutcheon' }]
+    }),
+    escutcheon('ESC-1002', ESC_NINE_FINISHES, 'DBZ', null, {
+        material: 'Solid Brass',
+        specs: [{ label: 'Style', value: 'Round Standard Keyhole Escutcheon' }]
+    }),
+    escutcheon('ESC-1003', ESC_NINE_FINISHES, 'BL', null, {
+        material: 'Zinc',
+        specs: [
+            { label: 'Style', value: 'Euro Profile Escutcheon' },
+            { label: 'Diameter', value: '52mm' }
+        ]
+    }),
+    escutcheon('ESC-1004', ESC_NINE_FINISHES, 'SC', null, {
+        material: 'Zinc',
+        specs: [
+            { label: 'Style', value: 'Standard Profile Escutcheon' },
+            { label: 'Diameter', value: '52mm' }
+        ]
+    }),
+    escutcheon('ESC-1017', ESC_SIX_FINISHES, 'PB', null, {
+        material: 'Solid Brass',
+        specs: [{ label: 'Style', value: 'Key Plate Escutcheon (2991E)' }]
+    }),
+    escutcheon('ESC-1020', ESC_SIX_FINISHES, 'PN', null, {
+        material: 'Solid Brass',
+        specs: [{ label: 'Style', value: 'Blind Cover Escutcheon (5966 Inside)' }]
+    }),
+    escutcheon('ESC-1021', ESC_SIX_FINISHES, 'PC', null, {
+        material: 'Solid Brass',
+        specs: [
+            { label: 'Style', value: 'Button Keyhole Escutcheon (7562)' },
+            { label: 'Depth / Size', value: '9mm' }
+        ]
+    }),
+    ...escutcheonSeries('ESC-1022', [6, 9, 12, 15, 18, 21], 'Oval Cylinder Escutcheon — Outside (5968)', ['SB', 'SC', 'PB', 'PC', 'PN', 'BL']),
+    ...escutcheonSeries('ESC-1023', [6, 9, 12, 15, 18, 21], 'Oval Cylinder Escutcheon — Inside (5968)', ['SC', 'PB', 'PC', 'PN', 'BL', 'SB']),
+    ...escutcheonSeries('ESC-1024', [13, 16, 19], 'Cylinder Ring (5970)', ['PB', 'SB', 'BL']),
+    ...escutcheonSeries('ESC-1025', [6, 8, 11, 13, 16, 18, 21], 'Double Cylinder Ring', ['SB', 'SC', 'PB', 'PC', 'PN', 'BL', 'SB'])
 ];
 
 const CUPBOARD_DESC = 'Solid brass cupboard knob, precision-crafted and hand-finished for enduring quality.';
